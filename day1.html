@@ -1,4 +1,4 @@
-hackers_voca_day01-v2.html
+hackers_voca_day01_v3.html
 100%
 <!DOCTYPE html>
 <html lang="ko">
@@ -363,7 +363,7 @@ tr:last-child td{border-bottom:none;}
 </header>
 
 <main class="container">
-  <!-- In-app browser warning -->
+  <!-- In-app warning banner -->
   <div class="banner" id="inappBanner">
     <div>🔊</div>
     <div>
@@ -408,7 +408,7 @@ tr:last-child td{border-bottom:none;}
 
       <div class="options-row">
         <label class="check-label"><input type="checkbox" id="optMixOrder" /> 유형 섞어서 출제 (체크 해제: 뜻선지 → 스펠선지 → 스펠입력 순)</label>
-        <label class="check-label"><input type="checkbox" id="optHardSpell" checked /> 스펠 선지형에 유사 철자 함정 사용</label>
+        <label class="check-label"><input type="checkbox" id="optSimilarUnitWords" checked /> 스펠 선지형에 단원 내 유사 형태 어휘 우선 출제</label>
         <label class="check-label"><input type="checkbox" id="optAutoTts" /> 뜻 선지형 문제 자동 발음</label>
         <button class="btn btn-ghost btn-sm" id="regenPlanBtn" style="margin-left:auto;">🔀 3차 출제표 다시 섞기</button>
       </div>
@@ -579,16 +579,16 @@ tr:last-child td{border-bottom:none;}
     </div>
 
     <div class="card">
-      <h3 class="section-title">☁️ 더 확실한 확인: Google 시트 직접 제출 설정 (선택)</h3>
+      <h3 class="section-title">☁️ Google 시트 직접 제출 설정</h3>
       <p class="section-desc">
-        GitHub Pages는 서버가 없어 카카오톡 메시지만으로는 완벽한 보안 검증에 한계가 있습니다. 학생이 클릭하면 <strong>선생님 개인 Google 시트로 점수와 로그가 직접 저장</strong>되게 하려면 Apps Script 웹 앱 URL을 <code>VOCA_CONFIG.googleScriptUrl</code>에 넣거나 아래에 입력해 테스트할 수 있습니다.
+        선생님 개인 Google 시트(Apps Script 웹 앱) 주소를 <code>VOCA_CONFIG.googleScriptUrl</code>에 넣어 GitHub에 올리면 모든 학생 화면에 <strong>[선생님 시트로 바로 제출]</strong> 버튼이 표시됩니다.
       </p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <input type="url" id="sheetUrlInput" class="input-field" placeholder="https://script.google.com/macros/s/.../exec" />
         <button class="btn btn-soft btn-sm" id="saveSheetUrlBtn">URL 적용</button>
       </div>
       <div class="code-note">
-        <strong>※ 검증코드 한계 안내:</strong> 현재 HTML 내장 검증코드는 학생이 카카오톡 텍스트의 점수·시간을 손으로 고쳐 보내는 단순 편집을 99% 차단하는 용도입니다. 코드가 공개된 GitHub Pages 특성상 개발자 도구로 코드를 뜯어보는 고도 우회까지는 완전히 막을 수 없으므로, <strong>구글 시트 직접 제출</strong>과 <strong>수업 중 오답 1~2개 구두 확인</strong>을 병행하시는 것을 권장합니다.
+        <strong>※ 안내:</strong> 위 입력 칸에 넣은 URL은 현재 브라우저에만 저장됩니다. 모든 학생 링크에 영구 적용하려면 코드 상단 <code>VOCA_CONFIG.googleScriptUrl</code> 따옴표 안에 붙여넣고 GitHub에 저장해 주세요.
       </div>
     </div>
   </section>
@@ -606,7 +606,7 @@ const VOCA_CONFIG = {
   bookTitle: "해커스 보카 수능 필수 2000+",
   rangeLabel: "0001 ~ 0040",
   verifySalt: "HV2026_D01_CHK", // 단원별 고유 솔트
-  googleScriptUrl: "https://script.google.com/macros/s/AKfycbxYaWmjcpt3ytDC6Bbgo59v-et66IT9hyyKzTicwxGaokkpRJW5kAP7T5cBKuQ1N1gdfQ/exec" // Google Apps Script 웹 앱 URL (선택 사항)
+  googleScriptUrl: "https://script.google.com/macros/s/AKfycbwPD2zPX1ELSS6EpscDuw4i2smElHZUEYbUh8RwBZoZtjCP3JtYBD71dUUOVdEkTMR9FA/exec" // 선생님 Apps Script 웹 앱 URL을 따옴표 안에 붙여넣으세요
 };
 
 /* =========================================================
@@ -1782,10 +1782,10 @@ let state = loadState();
 function defaultState() {
   return {
     studentName: "",
-    plan: null,            // { roundSize, qQuota, rounds: [ [{id,qtype},...], ... ], totalN }
-    roundResults: {},      // { 1: {...}, 2: {...}, 3: {...} }
-    stars: {},             // { [id]: true }
-    fcViewed: {},          // { [id]: true }
+    plan: null,
+    roundResults: {},
+    stars: {},
+    fcViewed: {},
     fcElapsedSec: 0,
     sheetUrl: VOCA_CONFIG.googleScriptUrl || ""
   };
@@ -1870,13 +1870,9 @@ function getItemById(id) {
    5. 개선된 TTS 음성 지원 (모바일·인앱 브라우저 호환)
    ========================================================= */
 let cachedVoices = [];
-let ttsReady = false;
 function loadVoices() {
   if (!("speechSynthesis" in window)) return;
-  try {
-    cachedVoices = window.speechSynthesis.getVoices() || [];
-    if (cachedVoices.length > 0) ttsReady = true;
-  } catch (e) {}
+  try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) {}
 }
 if ("speechSynthesis" in window) {
   loadVoices();
@@ -1913,7 +1909,7 @@ function speakWord(text, btnEl) {
           btnEl.classList.add("speaking");
           const clear = () => btnEl.classList.remove("speaking");
           u.onend = clear;
-          u.onerror = (ev) => {
+          u.onerror = () => {
             clear();
             if (isInAppBrowser()) {
               showToast("인앱 브라우저에서 음성이 차단됐어요. '다른 브라우저로 열기'를 이용하세요.", "warn");
@@ -1934,13 +1930,10 @@ function speakWord(text, btnEl) {
 }
 
 /* =========================================================
-   6. 3차 출제 알고리즘 (핵심 요구사항 반영)
+   6. 3차 출제 알고리즘
    - N <= 90: 회차당 30문항 (뜻선지 10 / 스펠선지 10 / 스펠입력 10)
-   - N > 90 : 30문항 초과 허용, 회차별 동일 개수 & 3유형 1:1:1 동일 배분
-              roundSize = ceil(ceil(N / 3) / 3) * 3
-              (예: Day 1 127단어 -> ceil(127/3)=43 -> 45문항 (15/15/15))
+   - N > 90 : 회차별 동일 개수 & 3유형 1:1:1 동일 배분 (ceil(ceil(N/3)/3)*3)
    - 회차 간 중복 허용, 같은 회차 내 중복 방지, 1~3차 합산 전체 단어 100% 출제
-   - 표제어는 mc_meaning(뜻 선지) 우선 배정, 파생/유의/반의어는 스펠 선지/입력 우선 배정
    ========================================================= */
 function computePlanSpec(N) {
   if (N <= 90) return { roundSize: 30, qQuota: 10 };
@@ -1955,46 +1948,32 @@ function generatePlan() {
   const { roundSize, qQuota } = computePlanSpec(N);
   const effectiveRoundSize = Math.min(roundSize, Math.max(N, 3));
 
-  // Step 1: 모든 단어를 1~3차에 중복 없이 균등 분배 (100% 커버리지 보장)
   const shuffledAll = shuffle(VOCA_DATA);
   const buckets = [[], [], []];
   shuffledAll.forEach((item, i) => buckets[i % 3].push(item));
 
-  // Step 2: 부족한 슬롯은 다른 차수 단어(회차 내 중복 없는 단어)로 무작위 보충
-  const rounds = buckets.map((bucket, rIdx) => {
+  const rounds = buckets.map(bucket => {
     const usedIds = new Set(bucket.map(x => x.id));
     const others = shuffle(VOCA_DATA.filter(x => !usedIds.has(x.id)));
     let oPtr = 0;
     while (bucket.length < effectiveRoundSize) {
-      if (oPtr < others.length) {
-        bucket.push(others[oPtr++]);
-      } else {
-        // 단원 단어가 극단적으로 적을 때(<30)만 같은 회차 내 중복 허용
-        bucket.push(VOCA_DATA[Math.floor(Math.random() * N)]);
-      }
+      if (oPtr < others.length) bucket.push(others[oPtr++]);
+      else bucket.push(VOCA_DATA[Math.floor(Math.random() * N)]);
     }
 
-    // Step 3: 유형 배정 (1:1:1 -> 각 qQuota개)
-    // 표제어 -> mc_meaning 우선, 서브어휘(deriv/syn/ant) -> mc_spell / input_spell 우선
     const heads = shuffle(bucket.filter(x => x.type === "head"));
     const subs = shuffle(bucket.filter(x => x.type !== "head"));
-
-    const mList = [];
-    const msList = [];
-    const isList = [];
-
+    const mList = [], msList = [], isList = [];
     const mCap = N <= 90 ? 10 : qQuota;
     const msCap = N <= 90 ? 10 : qQuota;
     const isCap = N <= 90 ? 10 : qQuota;
 
-    // 표제어를 먼저 뜻 선지에 채움
     for (const item of heads) {
       if (mList.length < mCap) mList.push(item);
       else if (msList.length < msCap && isList.length >= isCap) msList.push(item);
       else if (isList.length < isCap && msList.length >= msCap) isList.push(item);
       else (msList.length <= isList.length ? msList : isList).push(item);
     }
-    // 서브어휘를 스펠 선지/입력에 먼저 채우고 남으면 뜻 선지로 보충
     for (const item of subs) {
       if (msList.length < msCap && msList.length <= isList.length) msList.push(item);
       else if (isList.length < isCap) isList.push(item);
@@ -2002,12 +1981,11 @@ function generatePlan() {
       else mList.push(item);
     }
 
-    const assigned = [
+    return [
       ...shuffle(mList).map(x => ({ id: x.id, qtype: "mc_meaning" })),
       ...shuffle(msList).map(x => ({ id: x.id, qtype: "mc_spell" })),
       ...shuffle(isList).map(x => ({ id: x.id, qtype: "input_spell" }))
     ];
-    return assigned;
   });
 
   return {
@@ -2033,10 +2011,114 @@ function ensurePlan() {
 }
 
 /* =========================================================
-   7. 선지 생성기 (뜻 4지선다 / 유사 철자 함정 4지선다)
+   7. 선지 생성기 (뜻 4지선다 / 단원 내 유사 형태 실제 어휘 4지선다)
+   - 가짜 오타 단어를 절대 만들지 않고, 오직 해당 단원(VOCA_DATA)에
+     수록된 실제 어휘·어구만 활용합니다.
    ========================================================= */
+function extractMeaningTokens(meaning) {
+  const cleaned = String(meaning || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[~·/,]/g, " ");
+  return new Set(cleaned.split(/\s+/).map(t => t.trim()).filter(t => t.length >= 2));
+}
+
+function isAmbiguousSpellDistractor(targetItem, candItem) {
+  if (targetItem.id === candItem.id) return true;
+  if (normalizeWord(targetItem.word) === normalizeWord(candItem.word)) return true;
+
+  const ma = String(targetItem.meaning || "").replace(/\s+/g, "");
+  const mb = String(candItem.meaning || "").replace(/\s+/g, "");
+  if (ma === mb) return true;
+
+  // 같은 표제어 묶음에서 유의어 관계로 뜻이 겹치는 복수 정답 방지
+  const rootA = normalizeWord(targetItem.parent || targetItem.word);
+  const rootB = normalizeWord(candItem.parent || candItem.word);
+  if (rootA && rootA === rootB && (targetItem.type === "syn" || candItem.type === "syn")) {
+    return true;
+  }
+
+  // 한국어 핵심 뜻 토큰이 절반 이상 겹치면 복수 정답 혼선 방지 (예: depend vs depend on)
+  const ta = extractMeaningTokens(targetItem.meaning);
+  const tb = extractMeaningTokens(candItem.meaning);
+  if (ta.size && tb.size) {
+    let common = 0;
+    ta.forEach(tok => { if (tb.has(tok)) common++; });
+    if (common / Math.min(ta.size, tb.size) >= 0.5) return true;
+  }
+  return false;
+}
+
+function levenshteinDist(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const curr = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    prev = curr;
+  }
+  return prev[b.length];
+}
+
+function bigramDice(a, b) {
+  if (a.length < 2 || b.length < 2) return 0;
+  const ba = new Set(), bb = new Set();
+  for (let i = 0; i < a.length - 1; i++) ba.add(a.slice(i, i + 2));
+  for (let i = 0; i < b.length - 1; i++) bb.add(b.slice(i, i + 2));
+  let inter = 0;
+  ba.forEach(g => { if (bb.has(g)) inter++; });
+  return (2 * inter) / (ba.size + bb.size);
+}
+
+function commonPrefixLen(a, b) {
+  const n = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < n && a[i] === b[i]) i++;
+  return i;
+}
+
+function commonSuffixLen(a, b) {
+  const n = Math.min(a.length, b.length);
+  let i = 0;
+  while (i < n && a[a.length - 1 - i] === b[b.length - 1 - i]) i++;
+  return i;
+}
+
+function calcVisualSimilarity(targetItem, candItem) {
+  const a = normalizeWord(targetItem.word);
+  const b = normalizeWord(candItem.word);
+  let score = 0;
+
+  // 1) 같은 어근/표제어 패밀리 (예: industrial / industrialize / industrious, result in / result from)
+  const rootA = normalizeWord(targetItem.parent || targetItem.word);
+  const rootB = normalizeWord(candItem.parent || candItem.word);
+  if (rootA && rootA === rootB) score += 34;
+
+  // 2) 단일어 vs 어구(숙어) 형태 일치
+  const toksA = a.split(" ");
+  const toksB = b.split(" ");
+  if ((toksA.length > 1) === (toksB.length > 1)) {
+    score += 22;
+    if (toksA.length === toksB.length) score += 8;
+  }
+
+  // 3) 접두사·접미사·편집거리·글자 조합·길이 유사도
+  score += Math.min(commonPrefixLen(a, b) * 5, 24);
+  score += Math.min(commonSuffixLen(a, b) * 4, 15);
+  const maxLen = Math.max(a.length, b.length, 1);
+  score += (1 - levenshteinDist(a, b) / maxLen) * 26;
+  score += bigramDice(a, b) * 22;
+  score += Math.max(0, 8 - Math.abs(a.length - b.length) * 1.4);
+
+  return score;
+}
+
 function buildMeaningOptions(targetItem) {
-  const normMeaning = m => m.replace(/\s+/g,"");
+  const normMeaning = m => m.replace(/\s+/g, "");
   const targetM = normMeaning(targetItem.meaning);
   const candidates = shuffle(VOCA_DATA.filter(x =>
     x.id !== targetItem.id
@@ -2067,130 +2149,63 @@ function buildMeaningOptions(targetItem) {
   return shuffle([targetItem.meaning, ...picked]);
 }
 
-function mutateSingleWord(w) {
-  const results = new Set();
-  const lw = w.toLowerCase();
-  if (lw.length < 2) return [];
-
-  // 1) 공통 철자 함정 치환
-  const rules = [
-    ["ary","ery"], ["ery","ary"], ["able","ible"], ["ible","able"],
-    ["ance","ence"], ["ence","ance"], ["ant","ent"], ["ent","ant"],
-    ["tion","sion"], ["sion","tion"], ["ize","ise"], ["ise","ize"],
-    ["ie","ei"], ["ei","ie"], ["ea","ee"], ["ee","ea"],
-    ["ou","ow"], ["ow","ou"], ["ur","er"], ["ar","er"], ["or","er"],
-    ["al","el"], ["el","al"], ["ly","ley"], ["ous","us"], ["ic","ick"],
-    ["ct","pt"], ["ph","f"], ["qu","kw"]
-  ];
-  for (const [a,b] of shuffle(rules)) {
-    const idx = lw.indexOf(a);
-    if (idx !== -1) {
-      results.add(lw.slice(0, idx) + b + lw.slice(idx + a.length));
-    }
-  }
-
-  // 2) 이중 자음 축약 / 단일 자음 중복
-  for (let i = 1; i < lw.length - 1; i++) {
-    if (lw[i] === lw[i+1] && /[bcdfgklmnprstvz]/.test(lw[i])) {
-      results.add(lw.slice(0, i) + lw.slice(i+1));
-    }
-  }
-  for (let i = 1; i < lw.length - 1; i++) {
-    if (/[clmnprst]/.test(lw[i]) && lw[i] !== lw[i-1] && lw[i] !== lw[i+1]) {
-      results.add(lw.slice(0, i) + lw[i] + lw.slice(i));
-    }
-  }
-
-  // 3) 모음 혼동 치환
-  const vMap = { a:"e", e:"a", i:"e", o:"u", u:"o" };
-  for (let i = 1; i < lw.length; i++) {
-    if (vMap[lw[i]]) {
-      results.add(lw.slice(0, i) + vMap[lw[i]] + lw.slice(i+1));
-    }
-  }
-
-  // 4) 인접 글자 자리 바꿈 (중간 글자)
-  for (let i = 1; i < lw.length - 2; i++) {
-    if (lw[i] !== lw[i+1]) {
-      results.add(lw.slice(0, i) + lw[i+1] + lw[i] + lw.slice(i+2));
-    }
-  }
-
-  // 5) 중간 글자 1개 누락 (긴 단어)
-  if (lw.length >= 6) {
-    for (let i = 2; i < lw.length - 2; i++) {
-      results.add(lw.slice(0, i) + lw.slice(i+1));
-    }
-  }
-  // 6) 어미 변화
-  if (lw.endsWith("e") && lw.length > 4) results.add(lw.slice(0, -1));
-  if (lw.endsWith("y") && lw.length > 3) results.add(lw.slice(0, -1) + "ey");
-
-  results.delete(lw);
-  return shuffle([...results].filter(x => x.length >= 2));
-}
-
-function buildSpellOptions(targetItem, useHardTraps) {
+function buildSpellOptions(targetItem, prioritizeSimilar = true) {
   const target = targetItem.word;
-  const normT = normalizeWord(target);
+  const usedWords = new Set([normalizeWord(target)]);
   const picked = [];
-  const used = new Set([normT]);
 
-  if (useHardTraps) {
-    const parts = target.split(" ");
-    if (parts.length > 1) {
-      // 가장 긴 핵심 단어 변형
-      let bestIdx = 0;
-      parts.forEach((p, idx) => { if (p.length >= parts[bestIdx].length) bestIdx = idx; });
-      const muts = mutateSingleWord(parts[bestIdx]);
-      for (const m of muts) {
-        const cand = parts.map((p, idx) => idx === bestIdx ? m : p).join(" ");
-        if (!used.has(normalizeWord(cand))) {
-          used.add(normalizeWord(cand));
-          picked.push(cand);
-          if (picked.length === 3) break;
-        }
+  // 해당 단원(VOCA_DATA)에 실제로 존재하는 어휘·어구만 후보로 추출
+  const validCandidates = VOCA_DATA.filter(x => !isAmbiguousSpellDistractor(targetItem, x));
+
+  if (prioritizeSimilar) {
+    // 형태가 비슷한 단원 내 어휘·어구를 점수화하여 상위 풀에서 선별
+    const scored = validCandidates
+      .map(c => ({ item: c, score: calcVisualSimilarity(targetItem, c) }))
+      .sort((a, b) => b.score - a.score);
+
+    // 상위 6~7개 유사 어휘 중에서 뽑아 매 회차 자연스럽게 섞이되 닮은 어휘가 우선 출제되도록 구성
+    const highTier = scored.filter(s => s.score >= 55).slice(0, 4);
+    const pool = shuffle([
+      ...highTier.slice(0, 2),
+      ...shuffle(scored.slice(highTier.length >= 2 ? 2 : 0, 7))
+    ]);
+
+    // 최상위 유사 어휘(같은 어근 파생어·반의어 등)는 우선 포함하고, 나머지는 상위 7개에서 다양하게 선택
+    const orderedCandidates = [
+      ...shuffle(highTier).slice(0, 2).map(s => s.item),
+      ...shuffle(scored.slice(0, 7).map(s => s.item)),
+      ...scored.map(s => s.item)
+    ];
+
+    for (const c of orderedCandidates) {
+      if (picked.length === 3) break;
+      const nw = normalizeWord(c.word);
+      if (!usedWords.has(nw)) {
+        usedWords.add(nw);
+        picked.push(c.word);
       }
-      // 전치사 함정 추가
-      if (picked.length < 3) {
-        const prepSwap = { in:"on", on:"in", of:"for", to:"at", from:"of", an:"a", a:"the" };
-        for (let i = 0; i < parts.length && picked.length < 3; i++) {
-          const lp = parts[i].toLowerCase();
-          if (prepSwap[lp]) {
-            const cand = parts.map((p, idx) => idx === i ? prepSwap[lp] : p).join(" ");
-            if (!used.has(normalizeWord(cand))) {
-              used.add(normalizeWord(cand));
-              picked.push(cand);
-            }
-          }
-        }
-      }
-    } else {
-      const muts = mutateSingleWord(target);
-      for (const m of muts) {
-        if (!used.has(normalizeWord(m))) {
-          used.add(normalizeWord(m));
-          picked.push(m);
-          if (picked.length === 3) break;
-        }
+    }
+  } else {
+    // 체크 해제 시: 같은 단원 내 다른 어휘·어구 중 무작위 선택 (단일어/어구 형태 우선 일치)
+    const isPhrase = target.includes(" ");
+    const sameForm = shuffle(validCandidates.filter(x => x.word.includes(" ") === isPhrase));
+    const otherForm = shuffle(validCandidates.filter(x => x.word.includes(" ") !== isPhrase));
+    for (const c of [...sameForm, ...otherForm]) {
+      if (picked.length === 3) break;
+      const nw = normalizeWord(c.word);
+      if (!usedWords.has(nw)) {
+        usedWords.add(nw);
+        picked.push(c.word);
       }
     }
   }
 
-  // 부족하거나 함정 OFF면 같은 단원의 실제 단어로 보충
-  const realCands = shuffle(VOCA_DATA.filter(x =>
-    !used.has(normalizeWord(x.word))
-    && x.word.includes(" ") === target.includes(" ")
-  ));
-  for (const c of realCands) {
-    if (picked.length === 3) break;
-    used.add(normalizeWord(c.word));
-    picked.push(c.word);
-  }
+  // 안전장치: 단원 어휘 수가 극단적으로 적을 때 나머지 단원 어휘에서 보충
   for (const c of shuffle(VOCA_DATA)) {
     if (picked.length === 3) break;
-    if (!used.has(normalizeWord(c.word))) {
-      used.add(normalizeWord(c.word));
+    const nw = normalizeWord(c.word);
+    if (!usedWords.has(nw)) {
+      usedWords.add(nw);
       picked.push(c.word);
     }
   }
@@ -2346,7 +2361,7 @@ document.getElementById("regenPlanBtn").addEventListener("click", () => {
 /* =========================================================
    10. 플래시카드
    ========================================================= */
-let fcMode = "head"; // 'head' | 'all' | 'star'
+let fcMode = "head";
 let fcList = [];
 let fcIdx = 0;
 let fcKrFirst = false;
@@ -2562,7 +2577,7 @@ function startQuizRound(roundNum, customQuestions = null) {
 
   ensurePlan();
   const mixOrder = document.getElementById("optMixOrder").checked;
-  const useHardSpell = document.getElementById("optHardSpell").checked;
+  const prioritizeSimilar = document.getElementById("optSimilarUnitWords").checked;
 
   let qList;
   if (customQuestions) {
@@ -2577,10 +2592,9 @@ function startQuizRound(roundNum, customQuestions = null) {
     qList = mixOrder ? shuffle(raw) : raw;
   }
 
-  // 선지 미리 생성
   qList.forEach(q => {
     if (q.qtype === "mc_meaning") q.options = buildMeaningOptions(q.item);
-    else if (q.qtype === "mc_spell") q.options = buildSpellOptions(q.item, useHardSpell);
+    else if (q.qtype === "mc_spell") q.options = buildSpellOptions(q.item, prioritizeSimilar);
   });
 
   quizSession = {
@@ -2685,7 +2699,7 @@ function renderCurrentQuestion() {
           <span class="badge ${meta.badge}">${meta.label} (${meta.symbol})</span>
           <span class="badge chip-ms">선지형 스펠 맞추기</span>
         </div>
-        <div class="q-label">알맞은 영어 철자를 고르세요</div>
+        <div class="q-label">뜻에 알맞은 영어 단어·표현을 고르세요</div>
         <div class="q-main-meaning">${esc(item.meaning)}</div>
         <div class="q-context">${item.pos ? `품사: ${esc(item.pos)}` : ""} ${parentContext ? `· ${parentContext}` : ""}</div>
         <div style="margin-top:10px;">
@@ -2861,7 +2875,6 @@ document.getElementById("quizExitBtn").addEventListener("click", () => {
   }
 });
 
-// 키보드 단축키
 document.addEventListener("keydown", e => {
   if (currentTab === "quiz" && quizSession) {
     const q = quizSession.questions[quizSession.idx];
@@ -3176,7 +3189,7 @@ function renderTeacher() {
       </tbody>
     </table>
   `;
-  document.getElementById("sheetUrlInput").value = state.sheetUrl || VOCA_CONFIG.googleScriptUrl || "https://script.google.com/macros/s/AKfycbwPD2zPX1ELSS6EpscDuw4i2smElHZUEYbUh8RwBZoZtjCP3JtYBD71dUUOVdEkTMR9FA/exec";
+  document.getElementById("sheetUrlInput").value = state.sheetUrl || VOCA_CONFIG.googleScriptUrl || "";
 }
 
 document.getElementById("runVerifyBtn").addEventListener("click", () => {
@@ -3187,7 +3200,6 @@ document.getElementById("runVerifyBtn").addEventListener("click", () => {
     return;
   }
 
-  // 메시지 블록 단위로 분리 파싱 (한 명의 메시지가 깨져도 다음 학생과 밀리지 않도록)
   const blocks = raw.split(/(?=\[해커스 보카)/).filter(b => /검증코드|코드데이터/.test(b));
   if (!blocks.length) {
     wrap.innerHTML = `<div class="trust-badge trust-bad">⚠️ 검증코드 또는 코드데이터 줄을 찾지 못했습니다. 학생이 보낸 결과 메시지 전체를 붙여넣어 주세요.</div>`;
@@ -3204,7 +3216,6 @@ document.getElementById("runVerifyBtn").addEventListener("click", () => {
     const expected = payload ? computeVerifyCode(payload) : "";
     const hashOk = claimedCode && expected && claimedCode === expected;
     const parts = payload.split("|");
-    // day|name|round|score|total|mOk|msOk|isOk|elapsedSec|fastClick|tabLeave|hint|skip|cardsSeen|cardsSec|finishedAt
     if (parts.length < 16) {
       rows.push(`<tr><td colspan="8"><span class="trust-badge trust-bad">형식 오류 (${esc(payload)})</span></td></tr>`);
       continue;
@@ -3345,4 +3356,4 @@ renderHome();
 </script>
 </body>
 </html>
-hackers_voca_day01-v2.html 표시 중입니다.
+hackers_voca_day01_v3.html 표시 중입니다.
