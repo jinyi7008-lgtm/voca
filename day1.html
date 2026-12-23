@@ -1,4 +1,4 @@
-hackers_voca_day01_v3.html
+hackers_voca_day01_v5.html
 100%
 <!DOCTYPE html>
 <html lang="ko">
@@ -52,16 +52,16 @@ button{cursor:pointer;border:none;background:none;}
   max-width:860px;margin:0 auto;padding:12px 16px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
-.brand{display:flex;align-items:center;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;}
 .brand-badge{
   background:linear-gradient(135deg,#3b5bdb,#5c7cfa);color:#fff;
   font-weight:800;font-size:13px;padding:6px 11px;border-radius:10px;letter-spacing:0.3px;
 }
 .brand-title{font-weight:800;font-size:16px;color:var(--text);line-height:1.2;}
 .brand-sub{font-size:11.5px;color:var(--text-3);font-weight:500;}
-.nav-tabs{display:flex;gap:4px;background:#eef1f8;padding:4px;border-radius:12px;overflow-x:auto;max-width:100%;}
+.nav-tabs{display:flex;gap:4px;background:#eef1f8;padding:4px;border-radius:12px;}
 .nav-tab{
-  padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--text-2);
+  padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--text-2);
   white-space:nowrap;transition:all .15s;
 }
 .nav-tab.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(25,33,54,0.08);}
@@ -147,6 +147,10 @@ button{cursor:pointer;border:none;background:none;}
 .round-meta{font-size:12px;color:var(--text-2);line-height:1.45;}
 .round-score{font-size:14px;font-weight:800;color:var(--green);}
 .round-score.empty{color:var(--text-3);font-weight:600;font-size:12.5px;}
+.round-actions{display:flex;gap:6px;align-items:center;margin-top:auto;}
+.round-actions .btn-main{flex:1;}
+.btn-reset-sm{padding:10px 11px;font-size:12.5px;border-radius:12px;background:#fff5f5;color:#e03131;font-weight:700;white-space:nowrap;}
+.btn-reset-sm:hover{background:#ffe3e3;}
 
 /* Buttons */
 .btn{
@@ -155,16 +159,17 @@ button{cursor:pointer;border:none;background:none;}
 }
 .btn-primary{background:var(--primary);color:#fff;}
 .btn-primary:hover{background:var(--primary-dark);}
-.btn-primary:disabled{opacity:0.45;cursor:not-allowed;}
+.btn-primary:disabled{opacity:0.55;cursor:not-allowed;}
 .btn-soft{background:var(--primary-soft);color:var(--primary);}
 .btn-soft:hover{background:#dbe4ff;}
 .btn-ghost{background:#f1f3f5;color:var(--text-2);}
 .btn-ghost:hover{background:#e9ecef;}
 .btn-green{background:var(--green);color:#fff;}
 .btn-green:hover{background:#099268;}
+.btn-green:disabled{opacity:0.75;cursor:default;}
 .btn-danger{background:var(--red-soft);color:var(--red);}
 .btn-sm{padding:7px 12px;font-size:12.5px;border-radius:10px;}
-.btn-block{width:100%;}
+.btn-lg{padding:13px 22px;font-size:15px;border-radius:14px;}
 
 /* Option Switches */
 .options-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);font-size:13px;color:var(--text-2);}
@@ -182,6 +187,8 @@ button{cursor:pointer;border:none;background:none;}
 
 /* Flashcard */
 .fc-toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.filter-pill{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:#eef1f8;color:var(--text-2);}
+.filter-pill.active{background:var(--primary);color:#fff;}
 .fc-stage{perspective:1200px;max-width:560px;margin:0 auto;}
 .fc-card{
   position:relative;width:100%;min-height:310px;border-radius:22px;cursor:pointer;
@@ -274,58 +281,31 @@ button{cursor:pointer;border:none;background:none;}
 .feedback-title{font-size:15px;font-weight:800;}
 .feedback-sub{font-size:13.5px;color:var(--text);margin-top:3px;}
 
-.live-telemetry{
-  display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-3);
-  justify-content:center;margin-top:12px;
-}
-
 /* Result */
 .res-hero{text-align:center;padding:24px 16px;background:linear-gradient(180deg,#f8faff,#fff);border-radius:16px;border:1px solid var(--border);}
 .res-score-big{font-size:48px;font-weight:800;color:var(--primary);line-height:1.1;margin:8px 0 4px;}
 .res-score-big span{font-size:24px;color:var(--text-3);font-weight:700;}
+.res-meta-line{margin-top:8px;font-size:13px;color:var(--text-2);font-weight:600;}
 .res-subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;}
 .res-subbox{padding:12px;border-radius:13px;background:#f8f9fa;border:1px solid var(--border);text-align:center;}
 .res-subbox .n{font-size:20px;font-weight:800;}
 .res-subbox .l{font-size:12px;color:var(--text-2);font-weight:600;margin-top:2px;}
-.integrity-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px;
+.submit-box{
+  margin-top:14px;padding:16px;border-radius:14px;background:#f8faff;border:1.5px solid #dbe4ff;
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
 }
-.int-item{padding:10px;border-radius:11px;background:#f8faff;border:1px solid var(--border);text-align:center;font-size:12px;}
-.int-item b{display:block;font-size:14px;color:var(--text);margin-top:2px;}
-.int-item.warn b{color:var(--amber);}
-.int-item.bad b{color:var(--red);}
-.verify-code-box{
-  margin-top:14px;padding:12px 14px;border-radius:12px;background:#192136;color:#fff;
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;
-}
-.verify-code-box code{font-family:monospace;font-size:17px;font-weight:800;letter-spacing:1.5px;color:#ffd43b;}
-.report-preview{
-  width:100%;min-height:145px;padding:12px;border-radius:12px;border:1px solid var(--border);
-  background:#f8f9fa;font-size:12.5px;line-height:1.55;color:#343a40;resize:vertical;margin-top:10px;
-}
+.submit-box.submitted{background:var(--green-soft);border-color:#96f2d7;}
+.submit-status{font-size:13px;font-weight:700;color:var(--text-2);}
+.submit-box.submitted .submit-status{color:#087f5b;}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
 
-/* Word List */
-.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-.filter-pill{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:#eef1f8;color:var(--text-2);}
-.filter-pill.active{background:var(--primary);color:#fff;}
 .table-wrap{overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-size:13.5px;}
 th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
 th{font-size:12px;color:var(--text-3);font-weight:700;background:#fafbff;white-space:nowrap;}
 tr:last-child td{border-bottom:none;}
 .word-cell{font-weight:700;color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;}
-
-/* Teacher Tools */
-.section-title{font-size:16px;font-weight:800;margin:0 0 6px;display:flex;align-items:center;gap:8px;}
-.section-desc{font-size:13px;color:var(--text-2);margin:0 0 12px;line-height:1.5;}
-.trust-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;}
-.trust-ok{background:var(--green-soft);color:#087f5b;}
-.trust-warn{background:var(--amber-soft);color:#b35c00;}
-.trust-bad{background:var(--red-soft);color:#c92a2a;}
-.code-note{
-  padding:12px 14px;background:#f8f9fa;border:1px solid var(--border);border-radius:12px;
-  font-size:12.5px;color:var(--text-2);line-height:1.55;margin-top:10px;
-}
+.section-title{font-size:16px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:8px;}
 
 .hidden{display:none !important;}
 
@@ -338,7 +318,7 @@ tr:last-child td{border-bottom:none;}
   .fc-word{font-size:28px;}
   .header-inner{flex-direction:column;align-items:stretch;}
   .nav-tabs{justify-content:space-between;}
-  .nav-tab{flex:1;text-align:center;padding:7px 6px;font-size:12px;}
+  .nav-tab{flex:1;text-align:center;padding:7px 8px;font-size:12.5px;}
 }
 </style>
 </head>
@@ -346,7 +326,7 @@ tr:last-child td{border-bottom:none;}
 
 <header class="app-header">
   <div class="header-inner">
-    <div class="brand">
+    <div class="brand" id="brandHomeBtn" title="홈으로 이동">
       <div class="brand-badge en-font" id="hdrDayBadge">DAY 01</div>
       <div>
         <div class="brand-title" id="hdrTitle">해커스 보카 수능 필수 2000+</div>
@@ -356,8 +336,6 @@ tr:last-child td{border-bottom:none;}
     <nav class="nav-tabs" role="tablist">
       <button class="nav-tab active" data-tab="home">홈 · 회차</button>
       <button class="nav-tab" data-tab="flashcard">플래시카드</button>
-      <button class="nav-tab" data-tab="wordlist">단어장</button>
-      <button class="nav-tab" data-tab="teacher">선생님 도구</button>
     </nav>
   </div>
 </header>
@@ -383,8 +361,8 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
       <div class="hero-stats">
-        <div class="h-stat"><div class="val" id="statTotalWords">127</div><div class="lbl">전체 단어</div></div>
-        <div class="h-stat"><div class="val" id="statPerRound">45</div><div class="lbl">회차당 문항</div></div>
+        <div class="h-stat"><div class="val" id="statTotalWords">124</div><div class="lbl">전체 단어</div></div>
+        <div class="h-stat"><div class="val" id="statPerRound">42</div><div class="lbl">회차당 문항</div></div>
         <div class="h-stat"><div class="val" id="statCoverage">100%</div><div class="lbl">3차 전체 커버</div></div>
         <div class="h-stat"><div class="val" id="statDoneRounds">0/3</div><div class="lbl">완료 회차</div></div>
       </div>
@@ -395,12 +373,13 @@ tr:last-child td{border-bottom:none;}
         <label for="studentNameInput">👤 학생 이름</label>
         <input id="studentNameInput" class="input-field" type="text" placeholder="이름을 입력하세요 (예: 김민수)" maxlength="20" />
         <button class="btn btn-soft btn-sm" id="saveNameBtn">저장</button>
+        <button class="btn btn-danger btn-sm" id="resetAllHomeBtn" title="다른 학생이 사용할 때 이름·회차·플래시카드 기록을 한 번에 초기화">🔄 새 학생 · 전체 리셋</button>
       </div>
     </div>
 
     <div class="card">
       <div class="plan-strip">
-        <span id="planSummaryText">총 127단어 → 1·2·3차 동일하게 각 45문항 (중복 허용 · 누락 0개)</span>
+        <span id="planSummaryText">총 124단어 → 1·2·3차 동일하게 각 42문항 (중복 허용 · 누락 0개)</span>
         <div class="plan-badges" id="planBadges"></div>
       </div>
 
@@ -410,7 +389,10 @@ tr:last-child td{border-bottom:none;}
         <label class="check-label"><input type="checkbox" id="optMixOrder" /> 유형 섞어서 출제 (체크 해제: 뜻선지 → 스펠선지 → 스펠입력 순)</label>
         <label class="check-label"><input type="checkbox" id="optSimilarUnitWords" checked /> 스펠 선지형에 단원 내 유사 형태 어휘 우선 출제</label>
         <label class="check-label"><input type="checkbox" id="optAutoTts" /> 뜻 선지형 문제 자동 발음</label>
-        <button class="btn btn-ghost btn-sm" id="regenPlanBtn" style="margin-left:auto;">🔀 3차 출제표 다시 섞기</button>
+        <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" id="resetRoundsBtn">↺ 전체 회차 리셋</button>
+          <button class="btn btn-ghost btn-sm" id="regenPlanBtn">🔀 3차 출제표 다시 섞기</button>
+        </div>
       </div>
     </div>
   </section>
@@ -421,7 +403,7 @@ tr:last-child td{border-bottom:none;}
       <div class="fc-toolbar">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="filter-pill active" id="fcModeHead">표제어 중심 (40장)</button>
-          <button class="filter-pill" id="fcModeAll">전체 개별 (127장)</button>
+          <button class="filter-pill" id="fcModeAll">전체 개별 (124장)</button>
           <button class="filter-pill" id="fcModeStar">별표만</button>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -443,7 +425,7 @@ tr:last-child td{border-bottom:none;}
         <button class="btn btn-primary" id="fcNextBtn">다음 →</button>
       </div>
       <div class="fc-tracker" id="fcTracker">
-        사전 학습 기록: 확인한 카드 0장 · 누적 학습 시간 0초 (결과 리포트에 자동 반영됩니다)
+        학습한 카드: 0 / 124단어 · 누적 시간 0초
       </div>
     </div>
   </section>
@@ -457,7 +439,7 @@ tr:last-child td{border-bottom:none;}
       </div>
       <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--text-2);">
         <span id="quizTimer">⏱ 00:00</span>
-        <span id="quizProgressText">1 / 45</span>
+        <span id="quizProgressText">1 / 42</span>
       </div>
     </div>
 
@@ -466,10 +448,6 @@ tr:last-child td{border-bottom:none;}
     <div class="stage-pills" id="stagePills"></div>
 
     <div class="card quiz-card" id="quizCardBody"></div>
-
-    <div class="live-telemetry" id="liveTelemetry">
-      <span>실시간 학습 확인 중 · 화면 이탈 0회</span>
-    </div>
   </section>
 
   <!-- RESULT TAB -->
@@ -477,30 +455,19 @@ tr:last-child td{border-bottom:none;}
     <div class="card">
       <div class="res-hero">
         <div id="resRoundBadge" class="badge badge-head">DAY 01 · 1차 완료</div>
-        <div class="res-score-big" id="resScoreBig">0<span> / 45</span></div>
+        <div class="res-score-big" id="resScoreBig">0<span> / 42</span></div>
         <div id="resScoreMsg" style="font-size:14.5px;color:var(--text-2);font-weight:600;">수고했어요!</div>
+        <div class="res-meta-line" id="resMetaLine"></div>
       </div>
 
       <div class="res-subgrid" id="resSubGrid"></div>
 
-      <div style="font-size:13px;font-weight:800;color:var(--text-2);margin-top:10px;">학습 점검 로그 (실제 응시 확인)</div>
-      <div class="integrity-grid" id="resIntegrityGrid"></div>
-
-      <div class="verify-code-box">
-        <div>
-          <div style="font-size:11.5px;opacity:0.78;">위조·편집 확인용 검증코드</div>
-          <code id="resVerifyCode">---- ----</code>
-        </div>
-        <div style="font-size:11.5px;opacity:0.8;max-width:340px;">
-          결과 메시지 내용을 수정하면 선생님 도구에서 '변조 의심'으로 표시됩니다.
-        </div>
+      <div class="submit-box" id="submitBox">
+        <div class="submit-status" id="submitStatusText">아래 버튼을 눌러 선생님 시트에 학습 결과를 제출하세요.</div>
+        <button class="btn btn-green btn-lg" id="submitSheetBtn">📤 결과 제출하기</button>
       </div>
 
-      <textarea class="report-preview" id="resReportText" readonly></textarea>
-
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-        <button class="btn btn-primary" id="copyReportBtn">📋 결과 복사 (선생님께 전송)</button>
-        <button class="btn btn-green hidden" id="submitSheetBtn">📤 선생님 시트로 바로 제출</button>
+      <div class="res-actions">
         <button class="btn btn-soft" id="retryWrongBtn">🔁 오답만 다시 풀기</button>
         <button class="btn btn-ghost" id="resHomeBtn">홈으로</button>
       </div>
@@ -513,82 +480,6 @@ tr:last-child td{border-bottom:none;}
           <thead><tr><th>유형</th><th>영어 단어</th><th>정답 뜻</th><th>내 답안</th><th>출제 형태</th></tr></thead>
           <tbody></tbody>
         </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORDLIST TAB -->
-  <section id="tab-wordlist" class="hidden">
-    <div class="card">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input type="text" id="wlSearch" class="input-field" placeholder="영어 단어 또는 한글 뜻 검색..." />
-      </div>
-      <div class="filter-row" id="wlFilters">
-        <button class="filter-pill active" data-filter="all">전체</button>
-        <button class="filter-pill" data-filter="head">표제어</button>
-        <button class="filter-pill" data-filter="deriv">파생어(+)</button>
-        <button class="filter-pill" data-filter="syn">유의어(=)</button>
-        <button class="filter-pill" data-filter="ant">반의어(&lt;-&gt;)</button>
-        <button class="filter-pill" data-filter="star">별표</button>
-      </div>
-    </div>
-    <div class="card" style="padding:10px 14px;">
-      <div class="table-wrap">
-        <table id="wlTable">
-          <thead><tr><th></th><th>번호</th><th>구분</th><th>단어</th><th>뜻</th><th>모체/회차</th><th>발음</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TEACHER TAB -->
-  <section id="tab-teacher" class="hidden">
-    <div class="card">
-      <h3 class="section-title">🔍 학생 결과 메시지 검증기</h3>
-      <p class="section-desc">
-        학생들이 카카오톡 등으로 보낸 결과 메시지를 아래 칸에 붙여넣으세요. 여러 명의 메시지를 한꺼번에 붙여넣어도 <code>코드데이터</code>와 <code>검증코드</code>를 대조해 <strong>편집 여부·풀이 시간·찍기 횟수·화면 이탈·플래시카드 학습 여부</strong>를 표로 분석합니다.
-      </p>
-      <textarea id="verifyInput" class="report-preview" style="min-height:130px;background:#fff;" placeholder="학생이 보낸 [해커스 보카 ...] 결과 메시지 전체를 여기에 붙여넣으세요. (여러 명 동시 가능)"></textarea>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" id="runVerifyBtn">검증 실행</button>
-        <button class="btn btn-ghost btn-sm" id="clearVerifyBtn">지우기</button>
-      </div>
-      <div id="verifyResultsWrap" class="table-wrap" style="margin-top:14px;"></div>
-    </div>
-
-    <div class="card">
-      <h3 class="section-title">📊 현재 단원 3차 출제표 요약</h3>
-      <p class="section-desc" id="teacherPlanDesc"></p>
-      <div id="teacherPlanTableWrap" class="table-wrap"></div>
-    </div>
-
-    <div class="card">
-      <h3 class="section-title">📥 CSV 단어장 내보내기 / 임시 불러오기</h3>
-      <p class="section-desc">
-        현재 단원을 CSV로 저장하거나, 다른 단원 CSV(<code>no,word,type,pos,meaning,parent</code>)를 올려 시험을 미리 테스트할 수 있습니다. (학생 링크에 영구 반영하려면 새 HTML 파일로 제작해 GitHub에 올리세요.)
-      </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn btn-soft btn-sm" id="exportCsvBtn">CSV 내보내기</button>
-        <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-          CSV 파일 불러오기
-          <input type="file" id="importCsvInput" accept=".csv,text/csv" class="hidden" />
-        </label>
-        <button class="btn btn-danger btn-sm" id="resetStorageBtn">이 브라우저 기록 초기화</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 class="section-title">☁️ Google 시트 직접 제출 설정</h3>
-      <p class="section-desc">
-        선생님 개인 Google 시트(Apps Script 웹 앱) 주소를 <code>VOCA_CONFIG.googleScriptUrl</code>에 넣어 GitHub에 올리면 모든 학생 화면에 <strong>[선생님 시트로 바로 제출]</strong> 버튼이 표시됩니다.
-      </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input type="url" id="sheetUrlInput" class="input-field" placeholder="https://script.google.com/macros/s/.../exec" />
-        <button class="btn btn-soft btn-sm" id="saveSheetUrlBtn">URL 적용</button>
-      </div>
-      <div class="code-note">
-        <strong>※ 안내:</strong> 위 입력 칸에 넣은 URL은 현재 브라우저에만 저장됩니다. 모든 학생 링크에 영구 적용하려면 코드 상단 <code>VOCA_CONFIG.googleScriptUrl</code> 따옴표 안에 붙여넣고 GitHub에 저장해 주세요.
       </div>
     </div>
   </section>
@@ -605,14 +496,14 @@ const VOCA_CONFIG = {
   dayLabel: "DAY 01",
   bookTitle: "해커스 보카 수능 필수 2000+",
   rangeLabel: "0001 ~ 0040",
-  verifySalt: "HV2026_D01_CHK", // 단원별 고유 솔트
+  verifySalt: "HV2026_D01_CHK",
   googleScriptUrl: "https://script.google.com/macros/s/AKfycbwPD2zPX1ELSS6EpscDuw4i2smElHZUEYbUh8RwBZoZtjCP3JtYBD71dUUOVdEkTMR9FA/exec" // 선생님 Apps Script 웹 앱 URL을 따옴표 안에 붙여넣으세요
 };
 
 /* =========================================================
-   2. DAY 01 전체 어휘 데이터 (day1.pdf 기반, 127문항)
+   2. DAY 01 전체 어휘 데이터 (day1.pdf 기반, 124문항 · Tips/Daily Quiz 제외)
    ========================================================= */
-const DEFAULT_VOCA_DATA = [
+const VOCA_DATA = [
   {
     "no": "0001",
     "word": "depend",
@@ -1001,40 +892,13 @@ const DEFAULT_VOCA_DATA = [
     "id": "d1_043"
   },
   {
-    "no": "0015",
-    "word": "place an order",
-    "type": "deriv",
-    "pos": "숙",
-    "meaning": "주문하다",
-    "parent": "order",
-    "id": "d1_044"
-  },
-  {
-    "no": "0015",
-    "word": "in order to",
-    "type": "deriv",
-    "pos": "숙",
-    "meaning": "~하기 위하여",
-    "parent": "order",
-    "id": "d1_045"
-  },
-  {
-    "no": "0015",
-    "word": "out of order",
-    "type": "deriv",
-    "pos": "숙",
-    "meaning": "고장난",
-    "parent": "order",
-    "id": "d1_046"
-  },
-  {
     "no": "0016",
     "word": "situation",
     "type": "head",
     "pos": "명",
     "meaning": "상황, 처지, 위치",
     "parent": "",
-    "id": "d1_047"
+    "id": "d1_044"
   },
   {
     "no": "0016",
@@ -1043,7 +907,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "상황에 따른",
     "parent": "situation",
-    "id": "d1_048"
+    "id": "d1_045"
   },
   {
     "no": "0016",
@@ -1052,7 +916,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "놓다, 위치를 정하다",
     "parent": "situation",
-    "id": "d1_049"
+    "id": "d1_046"
   },
   {
     "no": "0016",
@@ -1061,7 +925,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "상황, 상태, 조건",
     "parent": "situation",
-    "id": "d1_050"
+    "id": "d1_047"
   },
   {
     "no": "0016",
@@ -1070,7 +934,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "상황, 처지, 환경",
     "parent": "situation",
-    "id": "d1_051"
+    "id": "d1_048"
   },
   {
     "no": "0017",
@@ -1079,7 +943,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "구체적인, 명확한, 특정한",
     "parent": "",
-    "id": "d1_052"
+    "id": "d1_049"
   },
   {
     "no": "0017",
@@ -1088,7 +952,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부",
     "meaning": "명확하게, 분명히",
     "parent": "specific",
-    "id": "d1_053"
+    "id": "d1_050"
   },
   {
     "no": "0017",
@@ -1097,7 +961,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "명시하다",
     "parent": "specific",
-    "id": "d1_054"
+    "id": "d1_051"
   },
   {
     "no": "0017",
@@ -1106,7 +970,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "명확히 말하는",
     "parent": "specific",
-    "id": "d1_055"
+    "id": "d1_052"
   },
   {
     "no": "0017",
@@ -1115,7 +979,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "설명서, 상술",
     "parent": "specific",
-    "id": "d1_056"
+    "id": "d1_053"
   },
   {
     "no": "0018",
@@ -1124,7 +988,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "전망, 견해, 관점 / 바라보다",
     "parent": "",
-    "id": "d1_057"
+    "id": "d1_054"
   },
   {
     "no": "0018",
@@ -1133,7 +997,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "시청자, 관찰자",
     "parent": "view",
-    "id": "d1_058"
+    "id": "d1_055"
   },
   {
     "no": "0018",
@@ -1142,7 +1006,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "숙",
     "meaning": "관점",
     "parent": "view",
-    "id": "d1_059"
+    "id": "d1_056"
   },
   {
     "no": "0018",
@@ -1151,7 +1015,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "전망, 경치, 장면",
     "parent": "view",
-    "id": "d1_060"
+    "id": "d1_057"
   },
   {
     "no": "0018",
@@ -1160,7 +1024,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "전망, 광경, 시야",
     "parent": "view",
-    "id": "d1_061"
+    "id": "d1_058"
   },
   {
     "no": "0019",
@@ -1169,7 +1033,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "긍정적인, 확신하는",
     "parent": "",
-    "id": "d1_062"
+    "id": "d1_059"
   },
   {
     "no": "0020",
@@ -1178,7 +1042,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동·명",
     "meaning": "기르다, 양육하다, 올리다 / 증가",
     "parent": "",
-    "id": "d1_063"
+    "id": "d1_060"
   },
   {
     "no": "0020",
@@ -1187,7 +1051,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "기르다, 양육하다",
     "parent": "raise",
-    "id": "d1_064"
+    "id": "d1_061"
   },
   {
     "no": "0020",
@@ -1196,7 +1060,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "양육하다, 기르다",
     "parent": "raise",
-    "id": "d1_065"
+    "id": "d1_062"
   },
   {
     "no": "0021",
@@ -1205,7 +1069,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "추천하다, 권고하다",
     "parent": "",
-    "id": "d1_066"
+    "id": "d1_063"
   },
   {
     "no": "0021",
@@ -1214,7 +1078,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "추천, 권고",
     "parent": "recommend",
-    "id": "d1_067"
+    "id": "d1_064"
   },
   {
     "no": "0021",
@@ -1223,7 +1087,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "추천하다, 제안하다",
     "parent": "recommend",
-    "id": "d1_068"
+    "id": "d1_065"
   },
   {
     "no": "0021",
@@ -1232,7 +1096,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "제안하다, 권고하다",
     "parent": "recommend",
-    "id": "d1_069"
+    "id": "d1_066"
   },
   {
     "no": "0022",
@@ -1241,7 +1105,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "기후, 풍토",
     "parent": "",
-    "id": "d1_070"
+    "id": "d1_067"
   },
   {
     "no": "0023",
@@ -1250,7 +1114,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동·명",
     "meaning": "체포하다, 붙잡다, (사진·문장 등에) 담다 / 포획",
     "parent": "",
-    "id": "d1_071"
+    "id": "d1_068"
   },
   {
     "no": "0023",
@@ -1259,7 +1123,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "체포하다",
     "parent": "capture",
-    "id": "d1_072"
+    "id": "d1_069"
   },
   {
     "no": "0023",
@@ -1268,7 +1132,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "붙잡다, 체포하다",
     "parent": "capture",
-    "id": "d1_073"
+    "id": "d1_070"
   },
   {
     "no": "0024",
@@ -1277,7 +1141,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "필요한, 필수적인",
     "parent": "",
-    "id": "d1_074"
+    "id": "d1_071"
   },
   {
     "no": "0024",
@@ -1286,7 +1150,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부",
     "meaning": "필연적으로, 반드시",
     "parent": "necessary",
-    "id": "d1_075"
+    "id": "d1_072"
   },
   {
     "no": "0024",
@@ -1295,7 +1159,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "필요하게 하다",
     "parent": "necessary",
-    "id": "d1_076"
+    "id": "d1_073"
   },
   {
     "no": "0024",
@@ -1304,7 +1168,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "필요한",
     "parent": "necessary",
-    "id": "d1_077"
+    "id": "d1_074"
   },
   {
     "no": "0024",
@@ -1313,7 +1177,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "필수적인, 꼭 필요한",
     "parent": "necessary",
-    "id": "d1_078"
+    "id": "d1_075"
   },
   {
     "no": "0024",
@@ -1322,7 +1186,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "필요한, 필수의",
     "parent": "necessary",
-    "id": "d1_079"
+    "id": "d1_076"
   },
   {
     "no": "0024",
@@ -1331,7 +1195,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "불필요한",
     "parent": "necessary",
-    "id": "d1_080"
+    "id": "d1_077"
   },
   {
     "no": "0025",
@@ -1340,7 +1204,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "일기, 신문",
     "parent": "",
-    "id": "d1_081"
+    "id": "d1_078"
   },
   {
     "no": "0025",
@@ -1349,7 +1213,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "언론계, 저널리즘",
     "parent": "journal",
-    "id": "d1_082"
+    "id": "d1_079"
   },
   {
     "no": "0025",
@@ -1358,7 +1222,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "기자",
     "parent": "journal",
-    "id": "d1_083"
+    "id": "d1_080"
   },
   {
     "no": "0025",
@@ -1367,7 +1231,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "일기",
     "parent": "journal",
-    "id": "d1_084"
+    "id": "d1_081"
   },
   {
     "no": "0026",
@@ -1376,7 +1240,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "더미, 쌓아 놓은 것 / 쌓아 올리다",
     "parent": "",
-    "id": "d1_085"
+    "id": "d1_082"
   },
   {
     "no": "0026",
@@ -1385,7 +1249,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "더미, 쌓아 올리다",
     "parent": "pile",
-    "id": "d1_086"
+    "id": "d1_083"
   },
   {
     "no": "0026",
@@ -1394,7 +1258,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "더미, 쌓아 올리다",
     "parent": "pile",
-    "id": "d1_087"
+    "id": "d1_084"
   },
   {
     "no": "0027",
@@ -1403,7 +1267,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "극대화하다, 최대화하다",
     "parent": "",
-    "id": "d1_088"
+    "id": "d1_085"
   },
   {
     "no": "0027",
@@ -1412,7 +1276,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "최소화하다, 축소하다",
     "parent": "maximize",
-    "id": "d1_089"
+    "id": "d1_086"
   },
   {
     "no": "0028",
@@ -1421,7 +1285,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "줄기, 대 / 유래하다, 생기다",
     "parent": "",
-    "id": "d1_090"
+    "id": "d1_087"
   },
   {
     "no": "0028",
@@ -1430,7 +1294,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "숙",
     "meaning": "~에서 생겨나다",
     "parent": "stem",
-    "id": "d1_091"
+    "id": "d1_088"
   },
   {
     "no": "0028",
@@ -1439,7 +1303,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "줄기",
     "parent": "stem",
-    "id": "d1_092"
+    "id": "d1_089"
   },
   {
     "no": "0028",
@@ -1448,7 +1312,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "(나무의) 줄기, 몸통",
     "parent": "stem",
-    "id": "d1_093"
+    "id": "d1_090"
   },
   {
     "no": "0029",
@@ -1457,7 +1321,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "정점, 절정, 산봉우리",
     "parent": "",
-    "id": "d1_094"
+    "id": "d1_091"
   },
   {
     "no": "0030",
@@ -1466,7 +1330,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "액수, 양, 총계 / ~에 달하다",
     "parent": "",
-    "id": "d1_095"
+    "id": "d1_092"
   },
   {
     "no": "0030",
@@ -1475,7 +1339,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "양, 수량",
     "parent": "amount",
-    "id": "d1_096"
+    "id": "d1_093"
   },
   {
     "no": "0030",
@@ -1484,7 +1348,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "수, 액수",
     "parent": "amount",
-    "id": "d1_097"
+    "id": "d1_094"
   },
   {
     "no": "0031",
@@ -1493,7 +1357,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부",
     "meaning": "가까이, 밀접하게",
     "parent": "",
-    "id": "d1_098"
+    "id": "d1_095"
   },
   {
     "no": "0032",
@@ -1502,7 +1366,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "물체, 목표, 대상 / 반대하다",
     "parent": "",
-    "id": "d1_099"
+    "id": "d1_096"
   },
   {
     "no": "0032",
@@ -1511,7 +1375,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "반대, 이의",
     "parent": "object",
-    "id": "d1_100"
+    "id": "d1_097"
   },
   {
     "no": "0032",
@@ -1520,7 +1384,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "객관적인",
     "parent": "object",
-    "id": "d1_101"
+    "id": "d1_098"
   },
   {
     "no": "0032",
@@ -1529,7 +1393,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "객관성",
     "parent": "object",
-    "id": "d1_102"
+    "id": "d1_099"
   },
   {
     "no": "0032",
@@ -1538,7 +1402,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "숙",
     "meaning": "~에 반대하다",
     "parent": "object",
-    "id": "d1_103"
+    "id": "d1_100"
   },
   {
     "no": "0032",
@@ -1547,7 +1411,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "물품, 물체",
     "parent": "object",
-    "id": "d1_104"
+    "id": "d1_101"
   },
   {
     "no": "0032",
@@ -1556,7 +1420,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "물품, 물건",
     "parent": "object",
-    "id": "d1_105"
+    "id": "d1_102"
   },
   {
     "no": "0033",
@@ -1565,7 +1429,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "초안, 원고 / 초안을 작성하다, 선발하다",
     "parent": "",
-    "id": "d1_106"
+    "id": "d1_103"
   },
   {
     "no": "0034",
@@ -1574,7 +1438,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "전망, 관점, 경치",
     "parent": "",
-    "id": "d1_107"
+    "id": "d1_104"
   },
   {
     "no": "0034",
@@ -1583,7 +1447,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "전망, 가망",
     "parent": "outlook",
-    "id": "d1_108"
+    "id": "d1_105"
   },
   {
     "no": "0035",
@@ -1592,7 +1456,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명·동",
     "meaning": "상태, 국가, 주(州) / 진술하다",
     "parent": "",
-    "id": "d1_109"
+    "id": "d1_106"
   },
   {
     "no": "0036",
@@ -1601,7 +1465,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "혼란, 혼돈, 무질서",
     "parent": "",
-    "id": "d1_110"
+    "id": "d1_107"
   },
   {
     "no": "0036",
@@ -1610,7 +1474,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "혼란의, 무질서한",
     "parent": "chaos",
-    "id": "d1_111"
+    "id": "d1_108"
   },
   {
     "no": "0036",
@@ -1619,7 +1483,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "혼란, 무질서",
     "parent": "chaos",
-    "id": "d1_112"
+    "id": "d1_109"
   },
   {
     "no": "0036",
@@ -1628,7 +1492,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "혼란, 혼돈",
     "parent": "chaos",
-    "id": "d1_113"
+    "id": "d1_110"
   },
   {
     "no": "0037",
@@ -1637,7 +1501,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부·형",
     "meaning": "위쪽으로 / 위쪽을 향한, 증가하는",
     "parent": "",
-    "id": "d1_114"
+    "id": "d1_111"
   },
   {
     "no": "0037",
@@ -1646,7 +1510,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부·형",
     "meaning": "아래쪽으로 / 아래를 향한, 내려가는",
     "parent": "upward",
-    "id": "d1_115"
+    "id": "d1_112"
   },
   {
     "no": "0038",
@@ -1655,7 +1519,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부",
     "meaning": "언제나, 반드시, 변함없이",
     "parent": "",
-    "id": "d1_116"
+    "id": "d1_113"
   },
   {
     "no": "0038",
@@ -1664,7 +1528,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부",
     "meaning": "언제나, 항상",
     "parent": "invariably",
-    "id": "d1_117"
+    "id": "d1_114"
   },
   {
     "no": "0038",
@@ -1673,7 +1537,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부",
     "meaning": "변함없이, 끊임없이",
     "parent": "invariably",
-    "id": "d1_118"
+    "id": "d1_115"
   },
   {
     "no": "0039",
@@ -1682,7 +1546,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "할 수 있는, 유능한",
     "parent": "",
-    "id": "d1_119"
+    "id": "d1_116"
   },
   {
     "no": "0039",
@@ -1691,7 +1555,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "명",
     "meaning": "능력, 역량",
     "parent": "capable",
-    "id": "d1_120"
+    "id": "d1_117"
   },
   {
     "no": "0039",
@@ -1700,7 +1564,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "숙",
     "meaning": "~할 수 있다",
     "parent": "capable",
-    "id": "d1_121"
+    "id": "d1_118"
   },
   {
     "no": "0039",
@@ -1709,7 +1573,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "할 수 없는, 무능한",
     "parent": "capable",
-    "id": "d1_122"
+    "id": "d1_119"
   },
   {
     "no": "0040",
@@ -1718,7 +1582,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "가정하다, 추정하다",
     "parent": "",
-    "id": "d1_123"
+    "id": "d1_120"
   },
   {
     "no": "0040",
@@ -1727,7 +1591,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "형",
     "meaning": "추정되는, 여겨지는",
     "parent": "suppose",
-    "id": "d1_124"
+    "id": "d1_121"
   },
   {
     "no": "0040",
@@ -1736,7 +1600,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "부",
     "meaning": "추정 상, 아마",
     "parent": "suppose",
-    "id": "d1_125"
+    "id": "d1_122"
   },
   {
     "no": "0040",
@@ -1745,7 +1609,7 @@ const DEFAULT_VOCA_DATA = [
     "pos": "숙",
     "meaning": "~하기로 되어 있다",
     "parent": "suppose",
-    "id": "d1_126"
+    "id": "d1_123"
   },
   {
     "no": "0040",
@@ -1754,11 +1618,9 @@ const DEFAULT_VOCA_DATA = [
     "pos": "동",
     "meaning": "가정하다, 추정하다",
     "parent": "suppose",
-    "id": "d1_127"
+    "id": "d1_124"
   }
 ];
-
-let VOCA_DATA = [...DEFAULT_VOCA_DATA];
 
 /* =========================================================
    3. 상태 및 로컬 저장소 관리
@@ -1786,8 +1648,7 @@ function defaultState() {
     roundResults: {},
     stars: {},
     fcViewed: {},
-    fcElapsedSec: 0,
-    sheetUrl: VOCA_CONFIG.googleScriptUrl || ""
+    fcElapsedSec: 0
   };
 }
 function loadState() {
@@ -1805,7 +1666,7 @@ function saveState() {
 }
 
 /* =========================================================
-   4. 유틸 · 토스트 · 검증코드 해시
+   4. 유틸 · 토스트 · 시트 기록용 코드 생성
    ========================================================= */
 function shuffle(arr) {
   const a = [...arr];
@@ -1843,7 +1704,7 @@ function showToast(msg, kind="") {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
 }
-function computeVerifyCode(payloadStr) {
+function computeRecordCode(payloadStr) {
   const salt = VOCA_CONFIG.verifySalt || "HV2026";
   const s = salt + "|" + payloadStr + "|" + salt;
   let h1 = 0x811c9dc5;
@@ -1867,7 +1728,7 @@ function getItemById(id) {
 }
 
 /* =========================================================
-   5. 개선된 TTS 음성 지원 (모바일·인앱 브라우저 호환)
+   5. TTS 음성 지원 (모바일·인앱 브라우저 호환)
    ========================================================= */
 let cachedVoices = [];
 function loadVoices() {
@@ -2012,8 +1873,7 @@ function ensurePlan() {
 
 /* =========================================================
    7. 선지 생성기 (뜻 4지선다 / 단원 내 유사 형태 실제 어휘 4지선다)
-   - 가짜 오타 단어를 절대 만들지 않고, 오직 해당 단원(VOCA_DATA)에
-     수록된 실제 어휘·어구만 활용합니다.
+   - 오직 해당 단원(VOCA_DATA)에 수록된 실제 어휘·어구만 활용합니다.
    ========================================================= */
 function extractMeaningTokens(meaning) {
   const cleaned = String(meaning || "")
@@ -2030,14 +1890,12 @@ function isAmbiguousSpellDistractor(targetItem, candItem) {
   const mb = String(candItem.meaning || "").replace(/\s+/g, "");
   if (ma === mb) return true;
 
-  // 같은 표제어 묶음에서 유의어 관계로 뜻이 겹치는 복수 정답 방지
   const rootA = normalizeWord(targetItem.parent || targetItem.word);
   const rootB = normalizeWord(candItem.parent || candItem.word);
   if (rootA && rootA === rootB && (targetItem.type === "syn" || candItem.type === "syn")) {
     return true;
   }
 
-  // 한국어 핵심 뜻 토큰이 절반 이상 겹치면 복수 정답 혼선 방지 (예: depend vs depend on)
   const ta = extractMeaningTokens(targetItem.meaning);
   const tb = extractMeaningTokens(candItem.meaning);
   if (ta.size && tb.size) {
@@ -2093,12 +1951,10 @@ function calcVisualSimilarity(targetItem, candItem) {
   const b = normalizeWord(candItem.word);
   let score = 0;
 
-  // 1) 같은 어근/표제어 패밀리 (예: industrial / industrialize / industrious, result in / result from)
   const rootA = normalizeWord(targetItem.parent || targetItem.word);
   const rootB = normalizeWord(candItem.parent || candItem.word);
   if (rootA && rootA === rootB) score += 34;
 
-  // 2) 단일어 vs 어구(숙어) 형태 일치
   const toksA = a.split(" ");
   const toksB = b.split(" ");
   if ((toksA.length > 1) === (toksB.length > 1)) {
@@ -2106,7 +1962,6 @@ function calcVisualSimilarity(targetItem, candItem) {
     if (toksA.length === toksB.length) score += 8;
   }
 
-  // 3) 접두사·접미사·편집거리·글자 조합·길이 유사도
   score += Math.min(commonPrefixLen(a, b) * 5, 24);
   score += Math.min(commonSuffixLen(a, b) * 4, 15);
   const maxLen = Math.max(a.length, b.length, 1);
@@ -2154,23 +2009,14 @@ function buildSpellOptions(targetItem, prioritizeSimilar = true) {
   const usedWords = new Set([normalizeWord(target)]);
   const picked = [];
 
-  // 해당 단원(VOCA_DATA)에 실제로 존재하는 어휘·어구만 후보로 추출
   const validCandidates = VOCA_DATA.filter(x => !isAmbiguousSpellDistractor(targetItem, x));
 
   if (prioritizeSimilar) {
-    // 형태가 비슷한 단원 내 어휘·어구를 점수화하여 상위 풀에서 선별
     const scored = validCandidates
       .map(c => ({ item: c, score: calcVisualSimilarity(targetItem, c) }))
       .sort((a, b) => b.score - a.score);
 
-    // 상위 6~7개 유사 어휘 중에서 뽑아 매 회차 자연스럽게 섞이되 닮은 어휘가 우선 출제되도록 구성
     const highTier = scored.filter(s => s.score >= 55).slice(0, 4);
-    const pool = shuffle([
-      ...highTier.slice(0, 2),
-      ...shuffle(scored.slice(highTier.length >= 2 ? 2 : 0, 7))
-    ]);
-
-    // 최상위 유사 어휘(같은 어근 파생어·반의어 등)는 우선 포함하고, 나머지는 상위 7개에서 다양하게 선택
     const orderedCandidates = [
       ...shuffle(highTier).slice(0, 2).map(s => s.item),
       ...shuffle(scored.slice(0, 7).map(s => s.item)),
@@ -2186,7 +2032,6 @@ function buildSpellOptions(targetItem, prioritizeSimilar = true) {
       }
     }
   } else {
-    // 체크 해제 시: 같은 단원 내 다른 어휘·어구 중 무작위 선택 (단일어/어구 형태 우선 일치)
     const isPhrase = target.includes(" ");
     const sameForm = shuffle(validCandidates.filter(x => x.word.includes(" ") === isPhrase));
     const otherForm = shuffle(validCandidates.filter(x => x.word.includes(" ") !== isPhrase));
@@ -2200,7 +2045,6 @@ function buildSpellOptions(targetItem, prioritizeSimilar = true) {
     }
   }
 
-  // 안전장치: 단원 어휘 수가 극단적으로 적을 때 나머지 단원 어휘에서 보충
   for (const c of shuffle(VOCA_DATA)) {
     if (picked.length === 3) break;
     const nw = normalizeWord(c.word);
@@ -2230,6 +2074,7 @@ function buildHintPattern(word, revealExtraCount = 0) {
 let currentTab = "home";
 let fcTimer = null;
 let quizSession = null;
+let lastResultObj = null;
 
 function switchTab(tab) {
   if (currentTab === "flashcard" && tab !== "flashcard") stopFcTimer();
@@ -2237,13 +2082,11 @@ function switchTab(tab) {
   document.querySelectorAll(".nav-tab").forEach(b => {
     b.classList.toggle("active", b.dataset.tab === tab);
   });
-  ["home","flashcard","quiz","result","wordlist","teacher"].forEach(id => {
+  ["home","flashcard","quiz","result"].forEach(id => {
     document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
   });
   if (tab === "home") renderHome();
   if (tab === "flashcard") { startFcTimer(); renderFlashcard(); }
-  if (tab === "wordlist") renderWordList();
-  if (tab === "teacher") renderTeacher();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 function startFcTimer() {
@@ -2260,18 +2103,23 @@ function stopFcTimer() {
   if (fcTimer) { clearInterval(fcTimer); fcTimer = null; }
 }
 
+function navigateSafely(targetTab) {
+  if (quizSession && !quizSession.finished && currentTab === "quiz") {
+    if (!confirm("진행 중인 퀴즈를 나가시겠어요? 현재 회차 기록은 저장되지 않습니다.")) return;
+    cleanupQuiz();
+  }
+  if (currentTab === "result" && lastResultObj && !lastResultObj.submitted && VOCA_CONFIG.googleScriptUrl) {
+    if (!confirm("아직 [결과 제출하기]를 누르지 않았습니다. 제출하지 않고 이동할까요?")) return;
+  }
+  switchTab(targetTab);
+}
 document.querySelectorAll(".nav-tab").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (quizSession && !quizSession.finished && currentTab === "quiz") {
-      if (!confirm("진행 중인 퀴즈를 나가시겠어요? 현재 회차 기록은 저장되지 않습니다.")) return;
-      cleanupQuiz();
-    }
-    switchTab(btn.dataset.tab);
-  });
+  btn.addEventListener("click", () => navigateSafely(btn.dataset.tab));
 });
+document.getElementById("brandHomeBtn").addEventListener("click", () => navigateSafely("home"));
 
 /* =========================================================
-   9. HOME 렌더링
+   9. HOME 렌더링 & 새 학생 / 회차 리셋
    ========================================================= */
 function renderHome() {
   ensurePlan();
@@ -2329,9 +2177,12 @@ function renderHome() {
           ? `<div class="round-score">최근 점수: ${res.score} / ${res.total} (${Math.round(res.score/res.total*100)}%)<br><span style="font-size:11.5px;color:#52607a;font-weight:600;">풀이 ${fmtTime(res.elapsedSec)} · ${esc(res.finishedAt)}</span></div>`
           : `<div class="round-score empty">아직 응시하지 않았습니다</div>`
         }
-        <button class="btn ${res ? "btn-soft" : "btn-primary"} btn-block" data-start-round="${rNum}">
-          ${res ? `${rNum}차 다시 풀기` : `${rNum}차 시작하기`}
-        </button>
+        <div class="round-actions">
+          <button class="btn ${res ? "btn-soft" : "btn-primary"} btn-main" data-start-round="${rNum}">
+            ${res ? `${rNum}차 다시 풀기` : `${rNum}차 시작하기`}
+          </button>
+          ${res ? `<button class="btn-reset-sm" data-reset-round="${rNum}" title="${rNum}차 기록 초기화">↺ 리셋</button>` : ""}
+        </div>
       </div>
     `;
   }).join("");
@@ -2339,17 +2190,84 @@ function renderHome() {
   grid.querySelectorAll("[data-start-round]").forEach(btn => {
     btn.addEventListener("click", () => startQuizRound(Number(btn.dataset.startRound)));
   });
+  grid.querySelectorAll("[data-reset-round]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const rNum = Number(btn.dataset.resetRound);
+      if (!confirm(`${rNum}차 시험 완료 기록을 초기화할까요?`)) return;
+      delete state.roundResults[rNum];
+      saveState();
+      renderHome();
+      showToast(`${rNum}차 기록이 초기화됐어요.`, "ok");
+    });
+  });
 }
 
-document.getElementById("saveNameBtn").addEventListener("click", () => {
-  state.studentName = document.getElementById("studentNameInput").value.trim();
+function hasExistingProgress() {
+  const hasRounds = Object.keys(state.roundResults || {}).length > 0;
+  const hasFc = Object.keys(state.fcViewed || {}).length > 0 || (state.fcElapsedSec || 0) > 0;
+  const hasStars = Object.keys(state.stars || {}).length > 0;
+  return hasRounds || hasFc || hasStars;
+}
+
+function resetLearnerSession(newName = "") {
+  state = defaultState();
+  state.studentName = newName;
+  state.plan = generatePlan();
   saveState();
-  showToast(state.studentName ? `'${state.studentName}' 이름이 저장됐어요.` : "이름이 비워졌어요.", "ok");
-});
-document.getElementById("studentNameInput").addEventListener("change", () => {
-  state.studentName = document.getElementById("studentNameInput").value.trim();
+  buildFcList();
+  renderHome();
+}
+
+function handleStudentNameSave(explicitClick = false) {
+  const inp = document.getElementById("studentNameInput");
+  const newName = inp.value.trim();
+  const prevName = (state.studentName || "").trim();
+
+  if (prevName && newName && prevName !== newName && hasExistingProgress()) {
+    const resetChoice = confirm(
+      `이전 '${prevName}' 학생의 학습 기록(회차 점수·플래시카드)이 남아있습니다.\n\n[확인] 기록을 모두 초기화하고 '${newName}' 학생으로 새로 시작\n[취소] 기존 기록은 유지하고 이름만 '${newName}'(으)로 변경`
+    );
+    if (resetChoice) {
+      resetLearnerSession(newName);
+      showToast(`이전 기록을 비우고 '${newName}' 학생으로 새로 시작해요!`, "ok");
+      return;
+    }
+  }
+
+  state.studentName = newName;
   saveState();
+  if (explicitClick) {
+    showToast(newName ? `'${newName}' 이름이 저장됐어요.` : "이름이 비워졌어요.", "ok");
+  }
+}
+
+document.getElementById("saveNameBtn").addEventListener("click", () => handleStudentNameSave(true));
+document.getElementById("studentNameInput").addEventListener("change", () => handleStudentNameSave(false));
+document.getElementById("studentNameInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); handleStudentNameSave(true); }
 });
+
+document.getElementById("resetAllHomeBtn").addEventListener("click", () => {
+  if (!confirm("현재 학생의 이름, 1~3차 완료 기록, 플래시카드 학습 기록, 별표를 모두 초기화하고 새 학생으로 시작할까요?")) return;
+  resetLearnerSession("");
+  const inp = document.getElementById("studentNameInput");
+  inp.value = "";
+  inp.focus();
+  showToast("전체 학습 기록을 초기화했어요. 새 학생 이름을 입력해 주세요!", "ok");
+});
+
+document.getElementById("resetRoundsBtn").addEventListener("click", () => {
+  if (!Object.keys(state.roundResults || {}).length) {
+    showToast("초기화할 회차 완료 기록이 없습니다.");
+    return;
+  }
+  if (!confirm("1·2·3차 시험 완료 기록을 모두 초기화할까요?\n(학생 이름과 플래시카드 기록은 유지됩니다.)")) return;
+  state.roundResults = {};
+  saveState();
+  renderHome();
+  showToast("1·2·3차 회차 기록이 모두 초기화됐어요.", "ok");
+});
+
 document.getElementById("regenPlanBtn").addEventListener("click", () => {
   if (!confirm("1·2·3차 출제표를 새로 무작위 섞을까요? (기존 완료 점수는 유지됩니다)")) return;
   state.plan = generatePlan();
@@ -2384,7 +2302,7 @@ function markFcViewed(item) {
 function updateFcTracker() {
   const seen = Object.keys(state.fcViewed || {}).filter(id => getItemById(id)).length;
   document.getElementById("fcTracker").textContent =
-    `사전 학습 기록: 확인한 카드 ${seen}/${VOCA_DATA.length}단어 · 누적 학습 시간 ${fmtTime(state.fcElapsedSec || 0)} (결과 리포트에 자동 포함)`;
+    `학습한 카드: ${seen} / ${VOCA_DATA.length}단어 · 누적 시간 ${fmtTime(state.fcElapsedSec || 0)}`;
 }
 function renderFlashcard() {
   if (!fcList.length) buildFcList();
@@ -2548,18 +2466,14 @@ document.getElementById("fcToggleSideBtn").addEventListener("click", (e) => {
 });
 
 /* =========================================================
-   11. 퀴즈 엔진 (뜻 선지 · 스펠 선지 · 스펠 입력 + 실시간 무결성 로그)
+   11. 퀴즈 엔진 (뜻 선지 · 스펠 선지 · 스펠 입력)
    ========================================================= */
 let quizTickTimer = null;
 
-function onQuizVisibilityChange() {
+document.addEventListener("visibilitychange", () => {
   if (!quizSession || quizSession.finished) return;
-  if (document.hidden) {
-    quizSession.tabLeaveCnt++;
-    updateTelemetryBar();
-  }
-}
-document.addEventListener("visibilitychange", onQuizVisibilityChange);
+  if (document.hidden) quizSession.tabLeaveCnt++;
+});
 
 function cleanupQuiz() {
   if (quizTickTimer) { clearInterval(quizTickTimer); quizTickTimer = null; }
@@ -2567,9 +2481,17 @@ function cleanupQuiz() {
 }
 
 function startQuizRound(roundNum, customQuestions = null) {
-  let name = document.getElementById("studentNameInput").value.trim() || state.studentName;
+  const typedName = document.getElementById("studentNameInput").value.trim();
+  const prevName = (state.studentName || "").trim();
+  if (!customQuestions && prevName && typedName && prevName !== typedName && hasExistingProgress()) {
+    const resetChoice = confirm(
+      `이전 '${prevName}' 학생의 학습 기록이 남아있습니다.\n\n[확인] 기록을 초기화하고 '${typedName}' 학생으로 새로 시작\n[취소] 기존 기록을 유지한 채 시작`
+    );
+    if (resetChoice) resetLearnerSession(typedName);
+  }
+  let name = typedName || state.studentName;
   if (!name) {
-    const prompted = prompt("결과 기록에 표시할 학생 이름을 입력해 주세요 (취소 시 '이름미입력'):", "");
+    const prompted = prompt("선생님 시트에 기록할 학생 이름을 입력해 주세요:", "");
     name = (prompted || "").trim() || "이름미입력";
   }
   state.studentName = name;
@@ -2626,12 +2548,6 @@ function startQuizRound(roundNum, customQuestions = null) {
   renderCurrentQuestion();
 }
 
-function updateTelemetryBar() {
-  if (!quizSession) return;
-  document.getElementById("liveTelemetry").innerHTML =
-    `<span>실시간 학습 점검 · 화면 이탈 ${quizSession.tabLeaveCnt}회 · 힌트 ${quizSession.hintCnt}회 · 건너뛰기 ${quizSession.skipCnt}회</span>`;
-}
-
 function renderStagePills() {
   const qs = quizSession.questions;
   const curQ = qs[quizSession.idx];
@@ -2659,7 +2575,6 @@ function renderCurrentQuestion() {
   document.getElementById("quizProgressText").textContent = `${quizSession.idx + 1} / ${qs.length}`;
   document.getElementById("quizProgressBar").style.width = `${Math.round((quizSession.idx / qs.length) * 100)}%`;
   renderStagePills();
-  updateTelemetryBar();
 
   const body = document.getElementById("quizCardBody");
   const parentContext = item.parent ? `${esc(item.parent)}의 ${meta.label} (${meta.symbol})` : "";
@@ -2754,7 +2669,6 @@ function renderCurrentQuestion() {
       quizSession.hintRevealCount++;
       quizSession.hintCnt++;
       document.getElementById("hintPattern").textContent = buildHintPattern(item.word, quizSession.hintRevealCount);
-      updateTelemetryBar();
       inp.focus();
     });
     document.getElementById("skipBtn").addEventListener("click", () => {
@@ -2805,7 +2719,6 @@ function showFeedback(ok, title, sub) {
   `;
   document.getElementById("nextQBtn").addEventListener("click", goNextQuestion);
   renderStagePills();
-  updateTelemetryBar();
 }
 
 function submitMcAnswer(optIdx) {
@@ -2897,10 +2810,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* =========================================================
-   12. 결과 화면 & 검증 리포트 생성 & 구글 시트 전송
+   12. 결과 화면 & Google 시트 결과 제출
    ========================================================= */
-let lastResultObj = null;
-
 function finishQuiz() {
   quizSession.finished = true;
   if (quizTickTimer) { clearInterval(quizTickTimer); quizTickTimer = null; }
@@ -2926,7 +2837,7 @@ function finishQuiz() {
     quizSession.fastClickCnt, quizSession.tabLeaveCnt, quizSession.hintCnt, quizSession.skipCnt,
     cardsSeen, cardsSec, finishedAt
   ].join("|");
-  const verifyCode = computeVerifyCode(payload);
+  const verifyCode = computeRecordCode(payload);
   const wrongItems = ans.filter(a => !a.ok);
 
   const resObj = {
@@ -2945,8 +2856,8 @@ function finishQuiz() {
     cardsSeen, cardsSec,
     finishedAt,
     verifyCode,
-    payload,
-    wrongItems
+    wrongItems,
+    submitted: false
   };
 
   if (!quizSession.isRetry) {
@@ -2958,27 +2869,6 @@ function finishQuiz() {
   switchTab("result");
 }
 
-function buildReportText(r) {
-  const pct = Math.round((r.score / Math.max(1, r.total)) * 100);
-  const wrongWords = r.wrongItems.map(w => w.word);
-  const wrongStr = wrongWords.length
-    ? wrongWords.slice(0, 12).join(", ") + (wrongWords.length > 12 ? ` 외 ${wrongWords.length - 12}개` : "")
-    : "없음 (만점!)";
-  return [
-    `[해커스 보카 ${VOCA_CONFIG.dayLabel} | ${r.isRetry ? "오답 복습" : r.roundNum + "차 결과"}]`,
-    `• 학생: ${r.studentName}`,
-    `• 점수: ${r.score} / ${r.total} (${pct}%)`,
-    `  - 뜻 선지: ${r.mOk}/${r.mTotal} | 스펠 선지: ${r.msOk}/${r.msTotal} | 스펠 입력: ${r.isOk}/${r.isTotal}`,
-    `• 풀이 시간: ${fmtTime(r.elapsedSec)} (평균 ${r.avgSec}초/문제)`,
-    `• 학습 점검: 초고속 찍기 ${r.fastClickCnt}회 | 화면 이탈 ${r.tabLeaveCnt}회 | 힌트 ${r.hintCnt}회 | 건너뛰기 ${r.skipCnt}회`,
-    `• 사전 플래시카드: ${r.cardsSeen}단어 확인 (${fmtTime(r.cardsSec)})`,
-    `• 완료 시각: ${r.finishedAt}`,
-    `• 오답: ${wrongStr}`,
-    `• 검증코드: ${r.verifyCode}`,
-    `• 코드데이터: ${r.payload}`
-  ].join("\n");
-}
-
 function renderResult(r) {
   const pct = Math.round((r.score / Math.max(1, r.total)) * 100);
   document.getElementById("resRoundBadge").textContent = `${VOCA_CONFIG.dayLabel} · ${r.isRetry ? "오답 복습" : r.roundNum + "차"} 완료`;
@@ -2987,6 +2877,8 @@ function renderResult(r) {
     pct >= 90 ? "훌륭해요! 거의 완벽하게 익혔어요 👏"
     : pct >= 70 ? "잘했어요! 틀린 단어만 한 번 더 점검해요 💪"
     : "플래시카드로 다시 보고 도전해 볼까요? 📚";
+  document.getElementById("resMetaLine").textContent =
+    `학생: ${r.studentName} · 풀이 시간: ${fmtTime(r.elapsedSec)} · 완료 시각: ${r.finishedAt}`;
 
   document.getElementById("resSubGrid").innerHTML = `
     <div class="res-subbox"><div class="n" style="color:var(--primary);">${r.mOk}/${r.mTotal}</div><div class="l">선지형 뜻 맞추기</div></div>
@@ -2994,20 +2886,13 @@ function renderResult(r) {
     <div class="res-subbox"><div class="n" style="color:var(--violet);">${r.isOk}/${r.isTotal}</div><div class="l">스펠 입력</div></div>
   `;
 
-  document.getElementById("resIntegrityGrid").innerHTML = `
-    <div class="int-item ${r.avgSec < 2.0 ? "bad" : (r.avgSec < 3.5 ? "warn" : "")}">총 풀이 시간<b>${fmtTime(r.elapsedSec)}</b><span>(평균 ${r.avgSec}초)</span></div>
-    <div class="int-item ${r.fastClickCnt >= 5 ? "bad" : (r.fastClickCnt >= 2 ? "warn" : "")}">초고속 찍기<b>${r.fastClickCnt}회</b><span>(1.5초 미만)</span></div>
-    <div class="int-item ${r.tabLeaveCnt >= 4 ? "bad" : (r.tabLeaveCnt >= 2 ? "warn" : "")}">화면 이탈<b>${r.tabLeaveCnt}회</b><span>(검색·앱 전환)</span></div>
-    <div class="int-item ${r.hintCnt >= 5 ? "warn" : ""}">힌트 사용<b>${r.hintCnt}회</b><span>건너뛰기 ${r.skipCnt}회</span></div>
-    <div class="int-item ${r.cardsSeen === 0 ? "warn" : ""}">사전 카드 학습<b>${r.cardsSeen}단어</b><span>${fmtTime(r.cardsSec)}</span></div>
-  `;
-
-  document.getElementById("resVerifyCode").textContent = r.verifyCode;
-  document.getElementById("resReportText").value = buildReportText(r);
-
-  const sheetBtn = document.getElementById("submitSheetBtn");
-  const activeUrl = state.sheetUrl || VOCA_CONFIG.googleScriptUrl;
-  sheetBtn.classList.toggle("hidden", !activeUrl);
+  const submitBox = document.getElementById("submitBox");
+  const submitBtn = document.getElementById("submitSheetBtn");
+  const statusTxt = document.getElementById("submitStatusText");
+  submitBox.classList.remove("submitted");
+  submitBtn.disabled = false;
+  submitBtn.textContent = "📤 결과 제출하기";
+  statusTxt.textContent = "아래 버튼을 눌러 선생님 시트에 학습 결과를 제출하세요.";
 
   const retryBtn = document.getElementById("retryWrongBtn");
   retryBtn.classList.toggle("hidden", r.wrongItems.length === 0);
@@ -3029,22 +2914,18 @@ function renderResult(r) {
   }
 }
 
-document.getElementById("copyReportBtn").addEventListener("click", async () => {
-  const txt = document.getElementById("resReportText").value;
-  try {
-    await navigator.clipboard.writeText(txt);
-    showToast("결과 메시지가 복사됐어요! 카카오톡에 붙여넣어 보내세요.", "ok");
-  } catch (e) {
-    const ta = document.getElementById("resReportText");
-    ta.select();
-    document.execCommand("copy");
-    showToast("결과 메시지가 복사됐어요!", "ok");
-  }
-});
-
 document.getElementById("submitSheetBtn").addEventListener("click", async () => {
-  const url = state.sheetUrl || VOCA_CONFIG.googleScriptUrl;
-  if (!url || !lastResultObj) return;
+  if (!lastResultObj || lastResultObj.submitted) return;
+  const url = (VOCA_CONFIG.googleScriptUrl || "").trim();
+  if (!url) {
+    showToast("선생님 Google 시트 주소(googleScriptUrl)가 아직 설정되지 않았습니다.", "warn");
+    return;
+  }
+  const btn = document.getElementById("submitSheetBtn");
+  const box = document.getElementById("submitBox");
+  const statusTxt = document.getElementById("submitStatusText");
+  btn.disabled = true;
+  btn.textContent = "제출 중...";
   try {
     await fetch(url, {
       method: "POST",
@@ -3072,9 +2953,15 @@ document.getElementById("submitSheetBtn").addEventListener("click", async () => 
         finishedAt: lastResultObj.finishedAt
       })
     });
-    showToast("선생님 시트로 제출 요청을 보냈어요!", "ok");
+    lastResultObj.submitted = true;
+    box.classList.add("submitted");
+    btn.textContent = "✅ 제출 완료";
+    statusTxt.textContent = "선생님 Google 시트에 학습 결과가 정상적으로 기록되었습니다!";
+    showToast("결과가 선생님 시트에 제출되었어요!", "ok");
   } catch (e) {
-    showToast("시트 전송에 실패했어요. '결과 복사'로 전송해 주세요.", "warn");
+    btn.disabled = false;
+    btn.textContent = "📤 결과 제출하기";
+    showToast("제출에 실패했어요. 인터넷 연결을 확인하고 다시 눌러주세요.", "warn");
   }
 });
 
@@ -3090,258 +2977,15 @@ document.getElementById("retryWrongBtn").addEventListener("click", () => {
 });
 
 document.getElementById("resHomeBtn").addEventListener("click", () => {
+  if (lastResultObj && !lastResultObj.submitted && VOCA_CONFIG.googleScriptUrl) {
+    if (!confirm("아직 [결과 제출하기]를 누르지 않았습니다. 제출하지 않고 홈으로 나갈까요?")) return;
+  }
   cleanupQuiz();
   switchTab("home");
 });
 
 /* =========================================================
-   13. 전체 단어장 탭
-   ========================================================= */
-let wlFilter = "all";
-function renderWordList() {
-  ensurePlan();
-  const q = document.getElementById("wlSearch").value.trim().toLowerCase();
-  const assignedMap = {};
-  state.plan.rounds.forEach((r, idx) => {
-    r.forEach(item => {
-      if (!assignedMap[item.id]) assignedMap[item.id] = new Set();
-      assignedMap[item.id].add(`${idx+1}차`);
-    });
-  });
-
-  const rows = VOCA_DATA.filter(item => {
-    if (wlFilter === "star" && !state.stars[item.id]) return false;
-    if (wlFilter !== "all" && wlFilter !== "star" && item.type !== wlFilter) return false;
-    if (q) {
-      return item.word.toLowerCase().includes(q)
-        || item.meaning.toLowerCase().includes(q)
-        || (item.parent || "").toLowerCase().includes(q);
-    }
-    return true;
-  });
-
-  document.querySelector("#wlTable tbody").innerHTML = rows.map(item => {
-    const meta = TYPE_META[item.type];
-    const roundsStr = assignedMap[item.id] ? [...assignedMap[item.id]].join(",") : "-";
-    const starred = !!state.stars[item.id];
-    return `
-      <tr>
-        <td><button class="star-btn ${starred ? "active" : ""}" data-wl-star="${item.id}" style="font-size:17px;">${starred ? "★" : "☆"}</button></td>
-        <td style="font-size:12px;color:var(--text-3);">${esc(item.no)}</td>
-        <td><span class="badge ${meta.badge}">${meta.symbol}</span></td>
-        <td class="word-cell">${esc(item.word)}</td>
-        <td>${esc(item.meaning)}</td>
-        <td style="font-size:12px;color:var(--text-2);white-space:nowrap;">${item.parent ? esc(item.parent) + "<br>" : ""}<span style="color:var(--primary);font-weight:700;">${roundsStr}</span></td>
-        <td><button class="tts-btn btn-sm wl-tts" data-word="${esc(item.word)}" style="padding:5px 9px;">🔊</button></td>
-      </tr>
-    `;
-  }).join("") || `<tr><td colspan="7" style="text-align:center;color:#8693ad;padding:24px;">검색 결과가 없습니다.</td></tr>`;
-
-  document.querySelectorAll(".wl-tts").forEach(b => {
-    b.addEventListener("click", () => speakWord(b.dataset.word, b));
-  });
-  document.querySelectorAll("[data-wl-star]").forEach(b => {
-    b.addEventListener("click", () => {
-      const id = b.dataset.wlStar;
-      if (state.stars[id]) delete state.stars[id]; else state.stars[id] = true;
-      saveState();
-      renderWordList();
-    });
-  });
-}
-
-document.getElementById("wlSearch").addEventListener("input", renderWordList);
-document.querySelectorAll("#wlFilters .filter-pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#wlFilters .filter-pill").forEach(x => x.classList.remove("active"));
-    btn.classList.add("active");
-    wlFilter = btn.dataset.filter;
-    renderWordList();
-  });
-});
-
-/* =========================================================
-   14. 선생님 도구 (검증기 · 출제표 요약 · CSV · 구글시트 URL)
-   ========================================================= */
-function renderTeacher() {
-  ensurePlan();
-  const plan = state.plan;
-  const covered = new Set();
-  plan.rounds.forEach(r => r.forEach(q => covered.add(q.id)));
-  document.getElementById("teacherPlanDesc").textContent =
-    `전체 ${VOCA_DATA.length}단어 중 ${covered.size}단어 포함 (커버리지 ${Math.round(covered.size/VOCA_DATA.length*100)}%) · 회차당 ${plan.roundSize}문항 균등 배분 · 3차 총 ${plan.roundSize*3}슬롯`;
-
-  document.getElementById("teacherPlanTableWrap").innerHTML = `
-    <table>
-      <thead><tr><th>회차</th><th>총 문항</th><th>뜻 선지</th><th>스펠 선지</th><th>스펠 입력</th><th>표제어</th><th>서브어휘</th></tr></thead>
-      <tbody>
-        ${plan.rounds.map((r, i) => `
-          <tr>
-            <td><strong>${i+1}차</strong></td>
-            <td>${r.length}</td>
-            <td>${r.filter(x=>x.qtype==="mc_meaning").length}</td>
-            <td>${r.filter(x=>x.qtype==="mc_spell").length}</td>
-            <td>${r.filter(x=>x.qtype==="input_spell").length}</td>
-            <td>${r.filter(x=>getItemById(x.id)?.type==="head").length}</td>
-            <td>${r.filter(x=>getItemById(x.id)?.type!=="head").length}</td>
-          </tr>
-        `).join("")}
-      </tbody>
-    </table>
-  `;
-  document.getElementById("sheetUrlInput").value = state.sheetUrl || VOCA_CONFIG.googleScriptUrl || "";
-}
-
-document.getElementById("runVerifyBtn").addEventListener("click", () => {
-  const raw = document.getElementById("verifyInput").value;
-  const wrap = document.getElementById("verifyResultsWrap");
-  if (!raw.trim()) {
-    wrap.innerHTML = `<div style="color:var(--text-3);font-size:13px;">검증할 메시지를 먼저 붙여넣어 주세요.</div>`;
-    return;
-  }
-
-  const blocks = raw.split(/(?=\[해커스 보카)/).filter(b => /검증코드|코드데이터/.test(b));
-  if (!blocks.length) {
-    wrap.innerHTML = `<div class="trust-badge trust-bad">⚠️ 검증코드 또는 코드데이터 줄을 찾지 못했습니다. 학생이 보낸 결과 메시지 전체를 붙여넣어 주세요.</div>`;
-    return;
-  }
-
-  const rows = [];
-  for (let i = 0; i < blocks.length; i++) {
-    const blk = blocks[i];
-    const codeM = blk.match(/검증코드\s*:\s*([A-Z0-9]{4}-[A-Z0-9]{4})/i);
-    const dataM = blk.match(/코드데이터\s*:\s*([^\r\n]+)/i);
-    const claimedCode = (codeM?.[1] || "").toUpperCase();
-    const payload = (dataM?.[1] || "").trim();
-    const expected = payload ? computeVerifyCode(payload) : "";
-    const hashOk = claimedCode && expected && claimedCode === expected;
-    const parts = payload.split("|");
-    if (parts.length < 16) {
-      rows.push(`<tr><td colspan="8"><span class="trust-badge trust-bad">형식 오류 (${esc(payload)})</span></td></tr>`);
-      continue;
-    }
-    const [day, name, round, score, total, mOk, msOk, isOk, elapsedSec, fastClick, tabLeave, hint, skip, cardsSeen, cardsSec, finishedAt] = parts;
-    const avg = (+elapsedSec) / Math.max(1, +total);
-
-    let trustCls = "trust-ok", trustTxt = "정상 응시";
-    const flags = [];
-    if (!hashOk) { trustCls = "trust-bad"; trustTxt = "변조 의심"; flags.push("코드 불일치"); }
-    else {
-      if (avg < 2.0 || +fastClick >= 6) { trustCls = "trust-bad"; trustTxt = "찍기 의심"; flags.push("초고속 풀이"); }
-      else if (avg < 3.5 || +tabLeave >= 3 || +cardsSeen === 0) { trustCls = "trust-warn"; trustTxt = "확인 필요"; }
-      if (+tabLeave >= 3) flags.push(`이탈 ${tabLeave}회`);
-      if (+cardsSeen === 0) flags.push("카드 미학습");
-    }
-
-    rows.push(`
-      <tr>
-        <td><span class="trust-badge ${trustCls}">${trustTxt}</span>${flags.length ? `<div style="font-size:11px;color:#8693ad;">${esc(flags.join(", "))}</div>` : ""}</td>
-        <td><strong>${esc(name)}</strong><div style="font-size:11px;color:#8693ad;">${esc(day)} · ${esc(round === "오답복습" ? "오답복습" : round + "차")}</div></td>
-        <td><strong>${esc(score)}/${esc(total)}</strong><div style="font-size:11px;color:#8693ad;">${esc(mOk)}/${esc(msOk)}/${esc(isOk)}</div></td>
-        <td>${fmtTime(+elapsedSec)}<div style="font-size:11px;color:#8693ad;">평균 ${avg.toFixed(1)}초</div></td>
-        <td>${esc(fastClick)}회</td>
-        <td>${esc(tabLeave)}회</td>
-        <td>${esc(cardsSeen)}장 (${fmtTime(+cardsSec)})</td>
-        <td style="font-size:11.5px;color:#52607a;">${esc(finishedAt)}<br><code>${esc(claimedCode)}</code></td>
-      </tr>
-    `);
-  }
-
-  wrap.innerHTML = `
-    <table>
-      <thead><tr><th>판정</th><th>학생/회차</th><th>점수 (뜻/스/입)</th><th>풀이 시간</th><th>찍기</th><th>이탈</th><th>카드 학습</th><th>시각/코드</th></tr></thead>
-      <tbody>${rows.join("")}</tbody>
-    </table>
-  `;
-});
-
-document.getElementById("clearVerifyBtn").addEventListener("click", () => {
-  document.getElementById("verifyInput").value = "";
-  document.getElementById("verifyResultsWrap").innerHTML = "";
-});
-
-document.getElementById("exportCsvBtn").addEventListener("click", () => {
-  const header = "no,word,type,pos,meaning,parent";
-  const csvEsc = v => {
-    const s = String(v ?? "");
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
-  };
-  const lines = [header, ...VOCA_DATA.map(x => [x.no,x.word,x.type,x.pos,x.meaning,x.parent].map(csvEsc).join(","))];
-  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${VOCA_CONFIG.dayId.toLowerCase()}_voca.csv`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast("CSV 파일을 내려받았어요.", "ok");
-});
-
-document.getElementById("importCsvInput").addEventListener("change", async e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const text = await file.text();
-  const lines = text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(l => l.trim());
-  if (lines.length < 2) { showToast("유효한 CSV 데이터가 없습니다.", "warn"); return; }
-
-  const parseLine = line => {
-    const out = []; let cur = "", inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') {
-        if (inQ && line[i+1] === '"') { cur += '"'; i++; }
-        else inQ = !inQ;
-      } else if (ch === "," && !inQ) { out.push(cur); cur = ""; }
-      else cur += ch;
-    }
-    out.push(cur);
-    return out;
-  };
-
-  const imported = [];
-  for (let i = 1; i < lines.length; i++) {
-    const cols = parseLine(lines[i]);
-    if (cols.length < 5 || !cols[1]?.trim()) continue;
-    const t = ["head","deriv","syn","ant"].includes(cols[2]?.trim()) ? cols[2].trim() : "head";
-    imported.push({
-      id: `csv_${i}`,
-      no: (cols[0] || "").trim(),
-      word: cols[1].trim(),
-      type: t,
-      pos: (cols[3] || "").trim(),
-      meaning: cols[4].trim(),
-      parent: (cols[5] || "").trim()
-    });
-  }
-  if (!imported.length) { showToast("불러올 수 있는 단어 행이 없습니다.", "warn"); return; }
-  VOCA_DATA = imported;
-  state.plan = generatePlan();
-  state.roundResults = {};
-  saveState();
-  renderTeacher();
-  buildFcList();
-  showToast(`CSV ${imported.length}단어를 불러와 3차 출제표를 다시 만들었어요!`, "ok");
-  e.target.value = "";
-});
-
-document.getElementById("resetStorageBtn").addEventListener("click", () => {
-  if (!confirm("이 브라우저에 저장된 점수·별표·학습 기록을 모두 삭제할까요?")) return;
-  localStorage.removeItem(STORAGE_KEY());
-  state = defaultState();
-  VOCA_DATA = [...DEFAULT_VOCA_DATA];
-  ensurePlan();
-  renderHome();
-  renderTeacher();
-  showToast("기록이 초기화됐어요.", "ok");
-});
-
-document.getElementById("saveSheetUrlBtn").addEventListener("click", () => {
-  state.sheetUrl = document.getElementById("sheetUrlInput").value.trim();
-  saveState();
-  showToast(state.sheetUrl ? "Google 시트 제출 URL을 적용했어요." : "URL을 비웠습니다.", "ok");
-});
-
-/* =========================================================
-   15. 초기화
+   13. 초기화
    ========================================================= */
 document.getElementById("closeInappBanner").addEventListener("click", () => {
   document.getElementById("inappBanner").classList.remove("show");
@@ -3356,4 +3000,4 @@ renderHome();
 </script>
 </body>
 </html>
-hackers_voca_day01_v3.html 표시 중입니다.
+hackers_voca_day01_v5.html 표시 중입니다.
